@@ -1,13 +1,13 @@
 /**
- * Framer forms (Contact "Contact form"): data-fx="form" on the <form>.
+ * Forms (contact page and CTA): data-fx="form" on the <form>.
  * - Submit: the browser validates first (required, type=email, the consent checkbox).
  *   With no endpoint (data-action empty, the default from site.json) nothing is sent
- *   anywhere: the Submit Button goes straight to Framer's Success variant and the form
- *   resets. With an endpoint it POSTs the fields: Loading variant while sending, then
+ *   anywhere: the Submit Button goes straight to its Success state and the form
+ *   resets. With an endpoint it POSTs the fields: Loading state while sending, then
  *   Success or Error.
  * - Without JavaScript a never-valid guard field blocks the submit, so the form cannot
  *   post to the page itself; mount removes it.
- * - The button (ui/SubmitButton.astro, .sbtn) shows the variant in data-state
+ * - The button (ui/SubmitButton.astro, .sbtn) shows the state in data-state
  *   (default | loading | success | error); it goes back to Default as soon as a field
  *   changes again.
  */

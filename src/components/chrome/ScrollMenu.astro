@@ -1,10 +1,10 @@
 ---
 /**
- * Framer code component "ScrollMenu" (ref/framer-code/ScrollMenu.tsx): a
+ * Scroll menu: a
  * floating pill (logo + burger) fixed top-right that appears once the page is
  * scrolled past max(showAfter, 20% of the viewport), and a popover menu under
  * it. Markup = the component's DOM at rest (hidden); scripts/fx/scroll-menu.js
- * drives the states and the measured edge offset. Constants are byte-faithful:
+ * drives the states and the measured edge offset. Timings:
  * EASE [0.215, 0.61, 0.355, 1]; pill in 0.55s (delay 0.3s), out 0.4s; popover
  * in 0.5s, out 0.3s; links stagger index * 0.045 + 0.06s over 0.5s; burger 0.45s;
  * chevron 0.35s; sub-panel 0.4s; underline 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);

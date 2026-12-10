@@ -1,8 +1,7 @@
-LegalConsult.md site (built on the Fidus template): third-party licences
-=======================================================================
+LegalConsult.md site: third-party licences
+==========================================
 
-The Fidus template's design, markup, styles, scripts and imagery are MIT licensed (see
-LICENSE) and are not listed here. The code uses no third-party animation or
+Code covered by LICENSE (MIT) is not listed here. The code uses no third-party animation or
 UI library.
 
 
@@ -37,7 +36,7 @@ Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), with Reserved Font Na
 License: SIL Open Font License 1.1 (https://openfontlicense.org)
 
   The .woff2 files in public/fonts/ are the Google Fonts / Fontsource builds of
-  these typefaces. They are redistributed with the template, not sold on their own,
+  these typefaces. They are redistributed with this site, not sold on their own,
   as the OFL allows. The fonts and any derivatives stay under the OFL.
 
 Streamline Lagos illustrations (public/assets/vector/nota-1.svg, nota-2.svg, nota-3.svg)

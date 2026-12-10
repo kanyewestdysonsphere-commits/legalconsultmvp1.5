@@ -1,8 +1,7 @@
 /**
- * Framer "Article Index" scroll variants (scrollVariantEffect trigger onScrollTarget,
- * threshold 0.5, replay true): the current item is the last section whose top has passed
- * the middle of the viewport (none passed = Section 1, the default variant). Clicking an
- * item smooth-scrolls to its section (link smoothScroll: true); instant with reduced motion.
+ * Article index scroll state: the current item is the last section whose top has passed
+ * the middle of the viewport (none passed = Section 1). Clicking an
+ * item smooth-scrolls to its section; instant with reduced motion.
  */
 const THRESHOLD = 0.5;
 

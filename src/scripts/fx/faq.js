@@ -1,6 +1,6 @@
 /**
- * Framer "FAQ Item" (ref/comp/FAQ Item.txt): tapping the question row switches Open / Closed.
- * Variant transition tween 0.45s, ease [0.23, 1, 0.32, 1]. Sampled on live: the item's own
+ * FAQ item (ui/FaqItem.astro): tapping the question row switches Open / Closed.
+ * Transition 0.45s, ease [0.23, 1, 0.32, 1]. The item's own
  * height switches at once; on open the answer grows from 0 to its height and fades in over
  * 0.45s; on close it collapses at once. Items are independent (several can be open).
  */

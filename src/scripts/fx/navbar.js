@@ -1,7 +1,7 @@
 /**
- * Framer "Navbar" Phone <-> Phone Open (ref/comp/Navbar.txt): tapping the
+ * Navbar on Phone, closed <-> open: tapping the
  * "Logo, Menu" bar toggles data-open on the nav (the CSS animates the icon and
- * the links panel with the variant spring). Tapping the logo itself navigates.
+ * the links panel with a spring). Tapping the logo itself navigates.
  * A link tap, Escape, or a tap outside closes it. Desktop/Tablet: no behaviour.
  */
 export function mount(nav) {

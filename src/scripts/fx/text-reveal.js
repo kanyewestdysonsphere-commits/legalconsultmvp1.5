@@ -1,7 +1,7 @@
 /**
- * Framer text effect on the Home headline (ref/tree/home.txt `textEffect`): tokenized by word,
+ * Text reveal on the Home headline: split by word,
  * each word from opacity 0, y 40px, blur 6px; tween ease [0.23, 1, 0.32, 1], 0.9s,
- * first word after 0.1s, then 0.06s between words. Trigger onMount, no replay.
+ * first word after 0.1s, then 0.06s between words. Plays once on load.
  * Delay/stagger/duration can be overridden with data-tr-delay / data-tr-stagger / data-tr-dur (seconds).
  */
 export function mount(el, { reduced }) {

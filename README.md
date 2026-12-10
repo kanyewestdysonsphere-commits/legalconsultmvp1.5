@@ -1,8 +1,6 @@
 # LegalConsult.md: new website (MVP 1.5)
 
-The informational website for LegalConsult.md, in Romanian. Built with Astro 7 on the
-[Fidus](https://github.com/agnilem/fidus-astro) template (MIT), cut down from a large-firm site to a
-one-consultant firm with news.
+The informational website for LegalConsult.md, in Romanian. Built with Astro 7 as a static site.
 
 ```bash
 npm install
@@ -34,7 +32,7 @@ Needs Node 22.12 or later.
 | News articles | `src/content/insights/*.md` (one file per article; copy one to add a new one) |
 | Article author | `src/content/lawyers/legalconsult.md` |
 | Colours (incl. the orange accents and folder colours) and type scale | `src/styles/tokens.css` |
-| Logo (`lc-ring.png`) and favicon | `public/brand/`, `public/favicon.svg`, `public/favicon.png` |
+| Logo (`lc-icon.svg`) and favicon | `public/brand/`, `public/favicon.svg`, `public/favicon.png` (unused logo variants are kept in `art/brand/`) |
 | Social share image | `public/og/legalconsult.png` |
 | Images | Photos in `public/assets/foto/`, vector illustrations in `public/assets/vector/`, the generated marble in `public/assets/art/`; details in `art/README.md` |
 
@@ -52,6 +50,7 @@ that should lead the blog page (only one at a time).
 - **Review `/termeni` and `/confidentialitate`.** They are short working versions and are marked as
   such. Add the firm's legal name and any required details.
 - **Images.** The three photos came from the poster folder with no licence attached. Confirm you have the rights before publishing (see `art/README.md`).
+- **Illustration credit.** The Streamline Lagos illustrations (`public/assets/vector/nota-*.svg`) need a visible credit on the site if you use them under the free CC BY 4.0 licence. No credit is shown yet (see `THIRD_PARTY_LICENSES.txt`).
 - **Domain.** `site` in `astro.config.mjs` is `https://legalconsult.md`, used for canonical URLs, the
   sitemap and `robots.txt`.
 - **Russian version** (`/ru` on the current site) is not built yet.
@@ -92,4 +91,4 @@ File management and cleanup (`make help` lists them):
 
 ## Licence
 
-Template code: MIT, see `LICENSE`. Fonts (Geist, Libre Caslon): SIL Open Font License 1.1, see `THIRD_PARTY_LICENSES.txt`.
+Code: MIT, see `LICENSE`. Fonts (Geist, Libre Caslon): SIL Open Font License 1.1, see `THIRD_PARTY_LICENSES.txt`.

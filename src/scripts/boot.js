@@ -1,4 +1,4 @@
-/** Shared by the Astro and Next builds: find data-fx elements and mount their modules. */
+/** Find data-fx elements and mount their modules. */
 export const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function boot(loaders, root = document) {

@@ -1,11 +1,9 @@
 ---
 /**
- * Every page renders inside this shell: Framer's "Main Layout" template
- * (ref/tree/main-layout.txt): Navbar (in flow), the page, "CTA and Footer"
- * (its Contact CTA is the template variable "Show CTA", prop `cta`), the
- * ScrollMenu, and the demo-only Store Card (env-gated).
+ * Every page renders inside this shell: Navbar (in flow), the page,
+ * CtaAndFooter (its Contact CTA is prop `cta`) and the ScrollMenu.
  * Head: title, description, canonical, Open Graph, Twitter, favicon and the
- * JSON-LD from site.json ("seo", "jsonLd"). Hand-written counterpart in Next.
+ * JSON-LD from site.json ("seo", "jsonLd").
  */
 import '../styles/global.css';
 import site from '../content/site.json';
@@ -17,16 +15,16 @@ import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
-  /** Key into site.json "seo" (e.g. "/matters/[slug]"); defaults to the current path. */
+  /** Key into site.json "seo" (e.g. "/blog/[slug]"); defaults to the current path. */
   route?: string;
   noindex?: boolean;
   /** Detail pages may pass their own; otherwise the "seo" entry is used. */
   title?: string;
   description?: string;
   image?: string;
-  /** Framer "Show CTA" (JWwqdWxSH): the Contact section above the footer. */
+  /** Show the Contact section above the footer. */
   cta?: boolean;
-  /** Page frame fill when it is not the Bg token (Funds and Matter use #FFFFFF in Framer). */
+  /** Page frame fill when it is not the --bg token. */
   fill?: string;
 }
 type Seo = { title: string; description: string; image: string; noindex?: boolean };
@@ -92,7 +90,7 @@ const chrome = site.chrome;
   </body>
 </html>
 <style>
-  /* Framer "Main Layout" Desktop frame: a centred column, gap 0, clipped. */
+  /* Desktop frame: a centred column, gap 0, clipped. */
   .base-root {
     position: relative;
     display: flex;

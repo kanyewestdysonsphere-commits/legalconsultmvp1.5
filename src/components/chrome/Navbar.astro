@@ -1,8 +1,8 @@
 ---
 /**
- * Framer "Navbar" (ref/comp/Navbar.txt), in flow at the top of the Main Layout
+ * Navbar, in flow at the top of every page
  * (maxWidth 1320, width 1fr).
- * - Desktop variant (also Tablet): 40px 20px padding, logo left (Manrope 24/48,
+ * - Desktop variant (also Tablet): 40px 20px padding, logo left (24/48,
  *   500, -0.008em), links stacked on the right (Label style, gap 4, right aligned).
  *   201px tall.
  * - Phone variant (<810): 72px bar, 0 16px padding, 24x24 menu icon (two 20x2
@@ -115,7 +115,7 @@ const isCurrent = (href: string) => !href.includes('#') && href === current;
     .nb-nav[data-open="true"] .nb-line-top { top: 11px; transform: rotate(45deg); }
     .nb-nav[data-open="true"] .nb-line-bottom { top: 11px; transform: rotate(-45deg); }
     /* Closed (Phone): the links sit in flow under the bar, clipped and transparent.
-       Open (Phone Open): an absolute full-width card. Framer animates the
+       Open (Phone Open): an absolute full-width card. The CSS animates the
        layout between the two with the variant spring, so do we. */
     .nb-links {
       position: absolute;

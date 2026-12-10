@@ -1,9 +1,8 @@
 ---
 /**
- * 404 "Message": the big "404" (Manrope 500, 280/300px, 200/216 Tablet, 120/132 Phone)
+ * 404 message: the big "404" (display font, 280/300px, 200/216 Tablet, 120/132 Phone)
  * with the rotated "NOT ON FILE" stamp (2px skin border, -11.58deg) on its lower right,
  * a centred two-colour H1, the soft lead and two Buttons (Primary + Outline).
- * The Framer page has no appear effects.
  */
 import Button from '../../ui/Button.astro';
 interface Props {
@@ -12,7 +11,7 @@ interface Props {
   headline: string;
   headlineSoft: string;
   lead: string;
-  buttons: { label: string; href: string; variant: string }[];
+  buttons: { label: string; href: string; variant?: string }[];
 }
 const { code, stamp, headline, headlineSoft, lead, buttons } = Astro.props;
 ---

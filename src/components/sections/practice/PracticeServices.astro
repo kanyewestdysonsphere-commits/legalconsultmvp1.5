@@ -1,7 +1,7 @@
 ---
 /**
- * Companies / Funds "Services" section (Framer Dj7rB2fem): label column (Pill + H3) and six numbered rows.
- * rowPad: vertical row padding on Desktop/Tablet (Companies 24px, Funds 36px); Phone is 28px on both.
+ * Services section: label column (Pill + H3) and six numbered rows.
+ * rowPad: vertical row padding on Desktop/Tablet; Phone is always 28px.
  * Appear: Pill y20 0.7s; H3 y32 0.9s +0.08s; each row y24 0.8s.
  */
 import Pill from '../../ui/Pill.astro';
@@ -21,7 +21,7 @@ const { pill, title, items, rowPad = '24px' } = Astro.props;
   </div>
   <div class="psv-rows">
     <div class="psv-divider"></div>
-    {items.map((s, i) => (
+    {items.map((s) => (
       <>
         <div class="psv-row" data-fx="appear" style="--ap-y:24px;--ap-dur:0.8s;--ap-delay:0s">
           <div class="psv-text">

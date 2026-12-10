@@ -1,9 +1,9 @@
 /**
- * Framer collection-list pagination ("Load More", paginationPageSize) on a grid.
+ * Load-more pagination on a grid.
  *   <div data-fx="load-more" data-page-size="6"> … [data-lm-item] … [data-lm-empty] … <button data-lm-button> </div>
  * The first page is server-rendered; items past it carry `hidden`. A click switches the
- * button to its Loading variant, reveals the next page, then shows Default again or the
- * Hidden variant when nothing is left. Items flagged data-filtered (by a filter module)
+ * button to its Loading state, reveals the next page, then shows Default again or the
+ * Hidden state when nothing is left. Items flagged data-filtered (by a filter module)
  * do not count; a filter change dispatches "lm:refresh" on the grid, which resets to page 1.
  */
 const LOADING_MS = 300; // the spinner's own appear tween (0.3s); local data needs no fetch

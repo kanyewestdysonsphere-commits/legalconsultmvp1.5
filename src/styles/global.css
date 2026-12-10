@@ -11,13 +11,13 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /*
- * Framer appear effects (every `appearEffect` in ref/tree), mounted by scripts/fx/appear.js.
- *   data-fx="appear"            onInView, threshold 0.2, plays once
- *   data-fx="appear" data-appear="mount"   onMount
+ * Appear effects, mounted by scripts/fx/appear.js.
+ *   data-fx="appear"                       shown at rest
+ *   data-fx="appear" data-appear="mount"   animates once on load
  * Pose per element through custom properties (defaults = no offset):
  *   --ap-x, --ap-y (px), --ap-r (deg), --ap-dur (s), --ap-delay (s)
- * Every Fidus appear effect starts at opacity 0 and uses tween ease [0.23, 1, 0.32, 1].
- * Framer server-renders these in the hidden pose; without JavaScript they show after 2.5s.
+ * Every appear effect starts at opacity 0 and uses ease [0.23, 1, 0.32, 1].
+ * They render in the hidden pose; without JavaScript they show after 2.5s.
  */
 [data-fx~="appear"] {
   opacity: 0;
@@ -30,7 +30,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   animation: none;
   transition: opacity var(--ap-dur, 0.8s) cubic-bezier(0.23, 1, 0.32, 1) var(--ap-delay, 0s), transform var(--ap-dur, 0.8s) cubic-bezier(0.23, 1, 0.32, 1) var(--ap-delay, 0s);
 }
-/* Framer text effect (Home h1): words rise 40px out of a 6px blur, mounted by scripts/fx/text-reveal.js. */
+/* Text reveal (Home h1): words rise 40px out of a 6px blur, mounted by scripts/fx/text-reveal.js. */
 .tr-word { display: inline-block; white-space: pre; }
 [data-fx~="text-reveal"]:not(.is-ready) { opacity: 0; animation: fx-nojs-show 0.01s linear 2.5s forwards; }
 @keyframes fx-nojs-show { to { opacity: 1; transform: none; } }

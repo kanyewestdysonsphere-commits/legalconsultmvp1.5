@@ -1,6 +1,6 @@
 ---
 /**
- * Framer "Load More" (Kv2ygK3D6): variants Default (label), Loading (spinner) and Hidden.
+ * Load more button. States: Default (label), Loading (spinner) and Hidden.
  * State is driven by scripts/fx/load-more.js through data-state on the button
  * ("default" | "loading" | "hidden"). Server-rendered hidden when everything fits on the first page.
  */
@@ -49,8 +49,8 @@ const { label, loadingLabel, hidden = false, class: cls } = Astro.props;
     height: 20px;
     flex: none;
     background: var(--bg);
-    -webkit-mask: url('/assets/pGiXYozQ3mE4cilNOItfe2L2fUA.svg') center / cover no-repeat;
-    mask: url('/assets/pGiXYozQ3mE4cilNOItfe2L2fUA.svg') center / cover no-repeat;
+    -webkit-mask: url('/assets/icons/spinner.svg') center / cover no-repeat;
+    mask: url('/assets/icons/spinner.svg') center / cover no-repeat;
     opacity: 0;
   }
   .lm-conic {

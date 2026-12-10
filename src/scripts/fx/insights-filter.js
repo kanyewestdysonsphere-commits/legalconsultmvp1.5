@@ -1,7 +1,7 @@
 /**
- * Insights page "Category" variable (Framer page variable VHd8qUgXs, initial "").
- * Each filter pill sets it on tap; its dark "Active" layer shows while the value equals
- * the pill's (no transition, like Framer's visible binding). The Articles grid keeps items
+ * Blog category filter (initial value "").
+ * Each filter pill sets the category on tap; its dark "Active" layer shows while the value equals
+ * the pill's (no transition). The Articles grid keeps items
  * whose category contains the value ("" keeps all), then the load-more module re-paginates.
  *   <div data-fx="insights-filter" data-target="#id"> <button data-filter="Venture" aria-pressed> … </div>
  *   grid items: [data-lm-item][data-category]

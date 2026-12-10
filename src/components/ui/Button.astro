@@ -1,11 +1,10 @@
 ---
 /**
- * Framer "Button" (ref/comp/Button.txt). Props = the Framer variables
- * (Label XyO79yEME, Link inarT6Hhb) plus the variant.
+ * Button. Props: label, href and the variant.
  * - primary: brown fill, 1px brown border, on-brown label and arrow.
  * - outline: same with the fill at opacity 0, brown label and arrow.
  * - light:   on-brown fill and border, brown label and arrow.
- * Hover (Framer gesture variants): the fill shrinks to the 48px arrow box on the
+ * Hover: the fill shrinks to the 48px arrow box on the
  * right and the label turns brown. Every change tweens 0.6s, ease [0.21, 0.61, 0.35, 1].
  * Content: 48px tall, 26px left padding, 14px gap, 48x48 arrow box.
  * Renders an <a> with href, a <span> with asSpan (inside a parent link), otherwise a <button>.
@@ -70,7 +69,7 @@ const classes = ['btn', 'btn-' + variant, cls];
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
-  /* Framer border: an overlay that takes no layout space. */
+  /* Border: an overlay that takes no layout space. */
   .btn::after {
     content: '';
     position: absolute;

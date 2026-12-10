@@ -1,6 +1,5 @@
 /**
- * Framer "Practice Folder" tabs (ref/comp/Practice Folder.txt): tapping the inactive tab sets the
- * other variant. The variant swaps the copy at once; the body corner radius tweens 0.5s
+ * Practice folder tabs: tapping the inactive tab opens it. The content swaps at once; the body corner radius tweens 0.5s
  * ease [0.23, 1, 0.32, 1] in CSS (ui/PracticeFolder.astro).
  */
 export function mount(el) {

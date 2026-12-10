@@ -1,12 +1,12 @@
 /**
- * Framer code component "ScrollMenu" (ref/framer-code/ScrollMenu.tsx), the logic:
+ * Scroll menu (chrome/ScrollMenu.astro), the logic:
  * - edge: w > 1320 ? (w - 1320) / 2 + 20 : w >= 810 ? 20 : 16 (w = clientWidth); phone = w < 640.
  * - past = scrollY > max(showAfter, innerHeight * 0.2); scrolling back above closes the menu.
  * - burger toggles the popover; a pointerdown outside pill + popover, Escape (focus back
  *   to the burger) or picking a link closes it. Closing also collapses the sub-menu.
  * - a sub-menu button toggles its panel (height 0 <-> auto, 0.4s EASE).
  * - hovering the logo or the burger scales the pill backdrop (CSS spring).
- * Reduced motion: every transition is instant (Framer: duration 0), states unchanged.
+ * Reduced motion: every transition is instant, states unchanged.
  */
 export function mount(root, { reduced }) {
   const showAfter = Number(root.dataset.showAfter) || 120;

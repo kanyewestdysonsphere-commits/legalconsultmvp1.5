@@ -1,11 +1,10 @@
 /**
- * Port of ref/framer-code/CopyLink.tsx (withCopyLink / withCopyLabel / withCopiedLabel).
+ * Copy-link button for articles.
  *   <div data-fx="copy-link" role="button" tabindex="0"> <p data-copy-label> <p data-copied-label> </div>
  * Click / Enter / Space copies location.href (Clipboard API in a secure context, else the
  * hidden-textarea execCommand fallback). A module-level "copied" flag is shared by every
- * instance; it resets 1800ms after the last copy. Labels cross-fade over 0.2s with Motion's
- * default tween ease (easeInOut); the "Copied" label is visibility:hidden and inert whenever
- * the flag is off, exactly like the override.
+ * instance; it resets 1800ms after the last copy. Labels cross-fade over 0.2s (ease-in-out); the "Copied" label is visibility:hidden and inert whenever
+ * the flag is off.
  */
 let copied = false;
 const listeners = new Set();

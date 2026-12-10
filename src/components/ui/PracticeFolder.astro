@@ -1,7 +1,6 @@
 ---
 /**
- * Framer "Practice Folder" (ref/comp/Practice Folder.txt, hropBhtv7): a folder with two tabs
- * ("Companies" / "Founders and funds" variants). Clicking the inactive tab swaps the variant
+ * A folder with two tabs. Clicking the inactive tab swaps the content
  * (scripts/fx/practice-folder.js); the body's top-left corner rounds to 18px on the second tab,
  * variant transition tween 0.5s, ease [0.23, 1, 0.32, 1]. Phone variants (≤809.98px) narrow
  * the tabs (190 / 218px) and stack the body.
@@ -19,7 +18,7 @@ interface Tab {
 }
 interface Props {
   tabs: Tab[];
-  /** 0 = first tab open (Framer "Companies"), 1 = second ("Founders and funds"). */
+  /** 0 = first tab open, 1 = second tab open. */
   active?: number;
   class?: string;
 }
