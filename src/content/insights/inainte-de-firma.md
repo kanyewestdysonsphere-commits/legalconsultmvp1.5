@@ -1,0 +1,26 @@
+---
+order: 3
+title: "Înainte să deschideți o firmă: ce merită clarificat"
+slug: "inainte-de-firma"
+category: "Afaceri"
+read_time: "4 min"
+excerpt: "Forma juridică, taxele, actele și primii pași. Patru întrebări de pus înainte de înregistrare."
+cover: "/assets/vector/nota-3.svg"
+cover_alt: "Un dosar deschis cu actele de care aveți nevoie"
+author: "LegalConsult.md"
+date: "Decembrie 2026"
+featured: false
+lead: "O firmă se deschide o dată, dar alegerile de la început rămân cu dvs. ani la rând. Iată ce să lămuriți întâi."
+author_profile: "legalconsult"
+section_1_title: "Ce formă juridică vi se potrivește"
+section_1_text: "Forma juridică decide cine răspunde pentru datorii, cum se împart deciziile între asociați și ce acte trebuie pregătite. Merită aleasă după planul dvs., nu după obișnuință."
+section_2_title: "Ce taxe veți plăti"
+section_2_text: "Taxele depind de forma juridică, de activitate și de cifra de afaceri. Întrebați din timp ce se plătește, când și cine ține evidența, ca să nu aflați la prima declarație."
+section_3_title: "Ce acte vă trebuie"
+section_3_text: "Actele de constituire, sediul, datele asociaților și ale administratorului. Lista exactă diferă de la caz la caz, așa că e bine să o aveți completă înainte de depunere."
+section_4_title: "Care sunt primii pași după înregistrare"
+section_4_text: "Contul bancar, angajarea primului om, contractele cu primii clienți. Ordinea contează, așa că merită stabilită înainte, nu din mers."
+section_5_title: "Cum vă putem ajuta"
+section_5_text: "Puteți începe cu întrebarea gratuită. Dacă vreți o analiză completă a ideii (forma juridică, taxele, actele și primii pași), costă 7 500 MDL. Dacă vreți să ne ocupăm de înregistrare, 22 000 MDL."
+pull_quote: "Alegerile de la început rămân cu dvs. ani la rând."
+---

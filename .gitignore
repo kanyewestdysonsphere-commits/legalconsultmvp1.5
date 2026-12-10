@@ -18,6 +18,7 @@ out/
 .vercel/
 .netlify/
 .turbo/
+.astro/
 .cache/
 coverage/
 *.tsbuildinfo

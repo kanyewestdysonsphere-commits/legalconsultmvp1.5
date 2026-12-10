@@ -1,0 +1,104 @@
+---
+/**
+ * Companies / Funds "Pricing" section (Framer yzGDiqlRx): two folders, "How we price it" and "Typical timeline".
+ * Phase bars: offset and width are % of the track; tone dark = brown, light = skin.
+ * tabX / tabY: tab label position (Companies 32/16, Funds 18/9).
+ * Appear per folder: y48 0.9s, delay 0 / 0.08s.
+ */
+interface Phase { name: string; duration: string; offset: number; width: number; tone: string }
+interface Props {
+  fee: { tab: string; title: string; text: string };
+  timeline: { tab: string; phases: Phase[] };
+  tabX?: string;
+  tabY?: string;
+}
+const { fee, timeline, tabX = '32px', tabY = '16px' } = Astro.props;
+const tab = '<path d="M0 16C0 5.333 5.333 0 16 0H150C162 0 164 34 178 34H0Z" />';
+---
+<section class="ppr-section" style={`--ppr-tab-x:${tabX};--ppr-tab-y:${tabY}`}>
+  <div class="ppr-grid">
+    <div class="ppr-folder" data-fx="appear" style="--ap-y:48px;--ap-dur:0.9s;--ap-delay:0s">
+      <svg class="ppr-tab" viewBox="0 0 178 34" width="178" height="34" preserveAspectRatio="none" aria-hidden="true" set:html={tab} />
+      <div class="ppr-body ppr-body-fee">
+        <h3 class="ppr-title t-heading-h3">{fee.title}</h3>
+        <p class="ppr-text t-body-l">{fee.text}</p>
+      </div>
+      <p class="ppr-tablabel t-label">{fee.tab}</p>
+    </div>
+    <div class="ppr-folder" data-fx="appear" style="--ap-y:48px;--ap-dur:0.9s;--ap-delay:0.08s">
+      <svg class="ppr-tab" viewBox="0 0 178 34" width="178" height="34" preserveAspectRatio="none" aria-hidden="true" set:html={tab} />
+      <div class="ppr-body ppr-body-time">
+        {timeline.phases.map((p) => (
+          <div class="ppr-phase">
+            <div class="ppr-name">
+              <p class="ppr-phase-name">{p.name}</p>
+              <p class="ppr-phase-time t-body-s">{p.duration}</p>
+            </div>
+            <div class="ppr-track">
+              <div class="ppr-line"></div>
+              {p.offset > 0 && <div class="ppr-offset" style={`width:${p.offset}%`}></div>}
+              <div class:list={['ppr-bar', p.tone === 'light' && 'ppr-bar-light']} style={`width:${p.width}%`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="ppr-tablabel t-label">{timeline.tab}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .ppr-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1320px;
+    padding: 0 20px 120px;
+  }
+  .ppr-grid { display: grid; grid-template-columns: repeat(2, minmax(50px, 1fr)); gap: 16px; width: 100%; }
+  .ppr-folder { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 380px; min-width: 0; width: 100%; }
+  .ppr-tab { flex: none; width: 178px; height: 34px; fill: var(--card); }
+  .ppr-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 0 0;
+    width: 100%;
+    padding: 62px 32px 32px;
+    border-radius: 0 16px 16px 16px;
+    background: var(--card);
+  }
+  .ppr-body-fee { gap: 51px; }
+  .ppr-body-time { gap: 38px; }
+  .ppr-title { width: 100%; color: var(--brown); }
+  .ppr-text { width: 100%; max-width: 560px; color: var(--soft); }
+  .ppr-tablabel { position: absolute; left: var(--ppr-tab-x); top: var(--ppr-tab-y); color: var(--soft); white-space: nowrap; }
+  .ppr-phase { display: flex; align-items: center; gap: 28px; width: 100%; }
+  .ppr-name { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; width: 170px; flex: none; }
+  .ppr-phase-name {
+    width: 100%;
+    color: var(--brown);
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0em;
+    line-height: 1.4em;
+  }
+  .ppr-phase-time { width: 100%; color: var(--soft); }
+  .ppr-track { position: relative; display: flex; align-items: flex-start; flex: 1 0 0; min-width: 0; height: 28px; }
+  .ppr-line { position: absolute; left: 0; right: 0; top: 13px; height: 1px; background: var(--line); }
+  .ppr-offset { position: relative; flex: none; height: 28px; }
+  .ppr-bar { position: relative; flex: none; height: 28px; border-radius: 14px; background: var(--brown); }
+  .ppr-bar-light { background: var(--skin); }
+  @media (max-width: 1439.98px) {
+    .ppr-section { padding: 0 20px 96px; }
+    .ppr-grid { display: flex; flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 809.98px) {
+    .ppr-section { padding: 0 20px 72px; }
+    .ppr-body { padding: 62px 24px 32px; }
+    .ppr-body-fee { gap: 32px; }
+    .ppr-phase { gap: 16px; }
+    .ppr-name { width: 112px; }
+  }
+</style>

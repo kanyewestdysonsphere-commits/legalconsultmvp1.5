@@ -1,0 +1,111 @@
+---
+/**
+ * Insights "Articles list" (SsgGE8zOq): non-featured CMS items as Article Cards, the newsletter
+ * card, the Load More button (paginationPageSize) and the empty state. Filtering by the page's
+ * Category variable and pagination run in scripts/fx/insights-filter.js + load-more.js.
+ */
+import ArticleCard from '../../ui/ArticleCard.astro';
+import LoadMore from '../../ui/LoadMore.astro';
+import InsightsNewsletterCard from './InsightsNewsletterCard.astro';
+interface Item {
+  href: string;
+  category: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  cover: string;
+  coverAlt?: string;
+}
+interface Props {
+  id: string;
+  items: Item[];
+  pageSize: number;
+  card: { readLabel: string; arrow: string };
+  newsletter: { title: string; description: string; emailLabel?: string; button: string; href?: string };
+  loadMore: { label: string; loadingLabel: string };
+  empty: string;
+}
+const { id, items, pageSize, card, newsletter, loadMore, empty } = Astro.props;
+---
+<div class="ig">
+  <div class="ig-grid" id={id} data-fx="load-more" data-page-size={pageSize}>
+    {items.map((it, i) => (
+      <a class="ig-folder" href={it.href} data-lm-item data-category={it.category} hidden={i >= pageSize}>
+        <ArticleCard
+          category={it.category}
+          readTime={it.readTime}
+          title={it.title}
+          excerpt={it.excerpt}
+          cover={it.cover}
+          coverAlt={it.coverAlt}
+          readLabel={card.readLabel}
+          arrow={card.arrow}
+        />
+      </a>
+    ))}
+    <InsightsNewsletterCard {...newsletter} />
+    <div class="ig-more">
+      <LoadMore label={loadMore.label} loadingLabel={loadMore.loadingLabel} hidden={items.length <= pageSize} />
+    </div>
+    <div class="ig-empty" data-lm-empty hidden>
+      <p class="ig-empty-text t-body-l">{empty}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ig {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1320px;
+    padding: 24px 20px 120px;
+  }
+  .ig-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(50px, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    align-items: start;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+  .ig-folder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 524px;
+    min-height: 566px;
+  }
+  .ig-folder[hidden] { display: none; }
+  .ig-more {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+  .ig-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 48px 24px;
+    background: var(--card);
+    border-radius: 16px;
+  }
+  .ig-empty[hidden] { display: none; }
+  .ig-empty-text { color: var(--brown); }
+  @media (max-width: 1439.98px) {
+    .ig { padding: 0 20px 120px; }
+    .ig-grid { grid-template-columns: repeat(2, minmax(50px, 1fr)); }
+    .ig-folder { min-height: 0; }
+  }
+  @media (max-width: 809.98px) {
+    .ig { padding: 0 16px 72px; }
+    .ig-grid { grid-template-columns: repeat(1, minmax(50px, 1fr)); }
+    .ig-folder { height: auto; }
+  }
+</style>

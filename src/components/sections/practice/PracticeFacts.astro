@@ -1,0 +1,45 @@
+---
+/**
+ * Companies / Funds "Facts" section (Framer eilxs8Y5a): divider, 4 facts (4 columns, 2x2 below Desktop), divider.
+ * Appear per fact: y24 0.8s, delay 0 / 0.08 / 0.16 / 0.24s.
+ */
+interface Props {
+  facts: { label: string; value: string }[];
+}
+const { facts } = Astro.props;
+---
+<section class="pfc-section">
+  <div class="pfc-divider"></div>
+  <div class="pfc-grid">
+    {facts.map((f, i) => (
+      <div class="pfc-fact" data-fx="appear" style={`--ap-y:24px;--ap-dur:0.8s;--ap-delay:${(i * 0.08).toFixed(2)}s`}>
+        <p class="pfc-label t-label">{f.label}</p>
+        <h4 class="pfc-value t-heading-h4">{f.value}</h4>
+      </div>
+    ))}
+  </div>
+  <div class="pfc-divider"></div>
+</section>
+<style>
+  .pfc-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1320px;
+    padding: 40px 20px 0;
+  }
+  .pfc-divider { width: 100%; height: 1px; flex: none; background: var(--line); }
+  .pfc-grid { display: grid; grid-template-columns: repeat(4, minmax(50px, 1fr)); grid-auto-rows: minmax(0, 1fr); align-items: start; width: 100%; }
+  .pfc-fact { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px 0; min-width: 0; }
+  .pfc-label { width: 100%; color: var(--soft); }
+  .pfc-value { width: 100%; color: var(--brown); }
+  @media (max-width: 1439.98px) {
+    .pfc-section { padding: 32px 20px 0; }
+    .pfc-grid { grid-template-columns: repeat(2, minmax(50px, 1fr)); }
+  }
+  @media (max-width: 809.98px) {
+    .pfc-section { padding: 24px 20px 0; }
+    .pfc-fact { gap: 8px; padding: 24px 0; }
+  }
+</style>

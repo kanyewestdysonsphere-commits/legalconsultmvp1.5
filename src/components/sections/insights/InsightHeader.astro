@@ -1,0 +1,74 @@
+---
+/** Insight "Article header" (YWdfA8FCv): back link, category pill + meta, title, lead. */
+import Pill from '../../ui/Pill.astro';
+interface Props {
+  back: { label: string; href: string };
+  category: string;
+  readTime: string;
+  separator: string;
+  date: string;
+  title: string;
+  lead: string;
+}
+const { back, category, readTime, separator, date, title, lead } = Astro.props;
+---
+<section class="idh">
+  <a class="idh-back" href={back.href}><span class="idh-back-label t-body-s">{back.label}</span></a>
+  <div class="idh-block">
+    <div class="idh-eyebrow">
+      <Pill label={category} border="muted" />
+      <div class="idh-meta">
+        <p class="idh-meta-text t-body-s">{readTime}</p>
+        <p class="idh-meta-text t-body-s">{separator}</p>
+        <p class="idh-meta-text t-body-s">{date}</p>
+      </div>
+    </div>
+    <h1 class="idh-title t-heading-h1">{title}</h1>
+    <div class="idh-lead-row">
+      <p class="idh-lead t-body-l">{lead}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .idh {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 40px 20px;
+  }
+  .idh-back {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 99px;
+  }
+  .idh-back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--line);
+    pointer-events: none;
+  }
+  .idh-back-label { color: var(--brown); white-space: pre; }
+  .idh-block { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; width: 100%; }
+  .idh-eyebrow { display: flex; align-items: center; gap: 12px; }
+  .idh-meta { display: flex; align-items: center; gap: 6px; }
+  .idh-meta-text { color: var(--soft); white-space: pre; }
+  .idh-title { color: var(--brown); width: 100%; }
+  .idh-lead-row { display: flex; justify-content: flex-end; align-items: flex-start; width: 100%; }
+  .idh-lead { width: 520px; max-width: 100%; color: var(--brown); }
+  @media (max-width: 1439.98px) {
+    .idh { padding: 40px 20px 64px; }
+    .idh-lead-row { justify-content: flex-start; }
+    .idh-lead { width: auto; flex: 1 0 0; }
+  }
+  @media (max-width: 809.98px) {
+    .idh { padding: 24px 20px 48px; }
+  }
+</style>

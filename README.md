@@ -1,42 +1,83 @@
-# Legal Consult MVP
+# LegalConsult.md: new website (MVP 1.5)
 
-> One line on what this is and who it serves. _(owner to fill in)_
-
-## Status
-
-Early setup. No application code yet.
-
-## Scope (MVP)
-
-_Owner to fill in. Only what is listed here gets built._
-
-- [ ] Feature 1
-- [ ] Feature 2
-- [ ] Feature 3
-
-**Out of scope for now:** _list anything that should not be built yet._
-
-## Stack
-
-_Owner to fill in: framework, hosting, database, payments, integrations._
-
-## Getting started
+The informational website for LegalConsult.md, in Romanian. Built with Astro 7 on the
+[Fidus](https://github.com/agnilem/fidus-astro) template (MIT), cut down from a large-firm site to a
+one-consultant firm with news.
 
 ```bash
-git clone https://github.com/kanyewestdysonsphere-commits/legalconsultmvp1.5.git
-cd legalconsultmvp1.5
-cp .env.example .env   # then fill in values
-make help              # list file management commands
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve dist/
 ```
+
+Needs Node 22.12 or later.
+
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | hero, products, three steps, latest blog posts, FAQ |
+| `/produse` | Produse informative: the four services and prices, how pricing works, FAQ |
+| `/despre` | about the firm, the consultant, principles, office |
+| `/blog` | blog, with category filters |
+| `/blog/[slug]` | one page per file in `src/content/insights/` |
+| `/contact` | contact details, next steps, contact form, office |
+| `/termeni`, `/confidentialitate` | legal pages |
+| `/404` | not found |
+
+## Where to edit
+
+| What | File |
+| --- | --- |
+| All page copy, prices, contact details, menus, SEO | `src/content/site.json` |
+| News articles | `src/content/insights/*.md` (one file per article; copy one to add a new one) |
+| Article author | `src/content/lawyers/legalconsult.md` |
+| Colours (incl. the orange accents and folder colours) and type scale | `src/styles/tokens.css` |
+| Logo (`lc-ring.png`) and favicon | `public/brand/`, `public/favicon.svg`, `public/favicon.png` |
+| Social share image | `public/og/legalconsult.png` |
+| Images | Photos in `public/assets/foto/`, vector illustrations in `public/assets/vector/`, the generated marble in `public/assets/art/`; details in `art/README.md` |
+
+To publish a new article: copy any file in `src/content/insights/`, change `slug` (also the file
+name), `title`, `date`, `category` and the five sections. Use one of the categories in
+`site.json` → `insights.filters`, or add a new one there. Set `featured: true` on the one article
+that should lead the blog page (only one at a time).
+
+## Before going live
+
+- **Forms are not connected.** Both forms (contact page and the block above the footer) have an
+  empty `action` in `site.json` (`contact.form.action`, `chrome.cta.form.action`). Empty, they show
+  "Trimis" without sending anything. Connect them to your form or email service when ready.
+- **Review the three news articles.** They are drafts built only from what the current site says.
+- **Review `/termeni` and `/confidentialitate`.** They are short working versions and are marked as
+  such. Add the firm's legal name and any required details.
+- **Images.** The three photos came from the poster folder with no licence attached. Confirm you have the rights before publishing (see `art/README.md`).
+- **Domain.** `site` in `astro.config.mjs` is `https://legalconsult.md`, used for canonical URLs, the
+  sitemap and `robots.txt`.
+- **Russian version** (`/ru` on the current site) is not built yet.
+
+## Deploy
+
+Any static host. On Vercel or Netlify, import the repository; the build command is `npm run build`
+and the output is `dist/`. `vercel.json` turns on clean URLs (`/despre`, not `/despre.html`).
+
+## Design notes
+
+- Headings: Libre Caslon Display; small headings and prices: Libre Caslon Text; body: Geist; folder-tab labels: Cutive Mono. Set in `src/styles/fonts.css` and `src/styles/tokens.css` (`--display`, `--serif`).
+- Accent colours come from the live site: `--orange` for buttons, `--orange-ink` for accent text. Folders use `--folder` and `--folder-off`.
+- Olive (`--olive`, from the first design) is the colour of the dark blocks: the contact block and footer sit on generated olive marble. Folder-tab labels are typed in Cutive Mono, list dividers are double rules (`--rule`), and the orange seal (`public/brand/lc-seal.png`) marks the step where a price is confirmed in writing.
+- Motion is limited to the home hero on load (`src/scripts/fx/appear.js`). Other sections no longer fade in on scroll.
 
 ## Commands
 
+File management and cleanup (`make help` lists them):
+
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `make status` | Branch, changed and untracked files |
 | `make tree` | Project file tree, without build and dependency folders |
-| `make clean` | Delete build output, caches, logs and temp files |
-| `make clean-deps` | Delete installed dependencies |
+| `make clean` | Delete build output (`dist/`, `.astro/`), caches, logs and temp files |
+| `make clean-deps` | Delete `node_modules/` (run `npm install` afterwards) |
 | `make clean-os` | Delete `.DS_Store` and other OS junk files |
 | `make reset-check` | Preview what `git clean` would delete (deletes nothing) |
 | `make large-files` | List tracked files over 1 MB |
@@ -44,7 +85,11 @@ make help              # list file management commands
 
 ## Rules
 
-1. Build only what is in **Scope**. Anything else gets asked about first.
+1. This README is the source of truth. Build only what it describes; ask before anything else.
 2. Never commit `.env`, keys, or client documents. Run `make check-secrets` before pushing.
 3. Work on a branch and merge through a pull request. Keep `main` deployable.
-4. Update this README when scope, stack, or commands change.
+4. Update this README when pages, commands, or the "Before going live" list change.
+
+## Licence
+
+Template code: MIT, see `LICENSE`. Fonts (Geist, Libre Caslon): SIL Open Font License 1.1, see `THIRD_PARTY_LICENSES.txt`.

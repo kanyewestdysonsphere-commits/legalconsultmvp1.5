@@ -1,0 +1,17 @@
+---
+/** About "Image" section: the 560px cover (400 Tablet, 260 Phone), radius 16 (12 Phone). Appear y 48, 0.9s. */
+interface Props { src: string; alt: string; width: number; height: number }
+const { src, alt, width, height } = Astro.props;
+---
+<section class="acv">
+  <div class="acv-cover" data-fx="appear" style="--ap-y:48px;--ap-dur:0.9s;--ap-delay:0s">
+    <img class="acv-img" src={src} alt={alt} width={width} height={height} decoding="async" fetchpriority="high" />
+  </div>
+</section>
+<style>
+  .acv { display: flex; flex-direction: column; width: 100%; max-width: 1320px; padding: 0 20px; }
+  .acv-cover { position: relative; width: 100%; height: 560px; border-radius: 16px; overflow: clip; }
+  .acv-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: inherit; }
+  @media (max-width: 1439.98px) { .acv-cover { height: 400px; } }
+  @media (max-width: 809.98px) { .acv-cover { height: 260px; border-radius: 12px; } }
+</style>

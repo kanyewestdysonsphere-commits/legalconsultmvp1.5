@@ -1,0 +1,71 @@
+---
+/**
+ * Framer "Load More" (Kv2ygK3D6): variants Default (label), Loading (spinner) and Hidden.
+ * State is driven by scripts/fx/load-more.js through data-state on the button
+ * ("default" | "loading" | "hidden"). Server-rendered hidden when everything fits on the first page.
+ */
+interface Props {
+  label: string;
+  loadingLabel: string;
+  hidden?: boolean;
+  class?: string;
+}
+const { label, loadingLabel, hidden = false, class: cls } = Astro.props;
+---
+<button
+  type="button"
+  class:list={['lm', cls]}
+  data-lm-button
+  data-state={hidden ? 'hidden' : 'default'}
+  hidden={hidden}
+  aria-label={label}
+  data-loading-label={loadingLabel}
+>
+  <span class="lm-label t-button">{label}</span>
+  <span class="lm-spinner" aria-hidden="true"><span class="lm-conic"></span></span>
+</button>
+
+<style>
+  .lm {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 110px;
+    height: 40px;
+    padding: 12px;
+    border: 0;
+    border-radius: 99px;
+    background: rgb(68, 68, 68);
+    cursor: pointer;
+  }
+  .lm[hidden], .lm[data-state='hidden'] { display: none; }
+  .lm-label { color: var(--on-brown); white-space: nowrap; user-select: none; }
+  .lm-spinner {
+    display: none;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    background: var(--bg);
+    -webkit-mask: url('/assets/pGiXYozQ3mE4cilNOItfe2L2fUA.svg') center / cover no-repeat;
+    mask: url('/assets/pGiXYozQ3mE4cilNOItfe2L2fUA.svg') center / cover no-repeat;
+    opacity: 0;
+  }
+  .lm-conic {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0) 0deg, rgb(255, 255, 255) 342deg);
+    animation: lm-spin 1s linear infinite;
+  }
+  .lm[data-state='loading'] { cursor: default; }
+  .lm[data-state='loading'] .lm-label { display: none; }
+  .lm[data-state='loading'] .lm-spinner { display: block; animation: lm-appear 0.3s cubic-bezier(0.44, 0, 0.56, 1) forwards; }
+  @keyframes lm-spin { to { transform: rotate(360deg); } }
+  @keyframes lm-appear { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-conic { animation: none; }
+    .lm[data-state='loading'] .lm-spinner { animation: none; opacity: 1; }
+  }
+</style>

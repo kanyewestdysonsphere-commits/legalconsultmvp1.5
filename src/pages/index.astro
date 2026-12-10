@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import { getInsights } from '../lib/content';
+import HomeHero from '../components/sections/home/HomeHero.astro';
+import HomeHeroStage from '../components/sections/home/HomeHeroStage.astro';
+import HomePractice from '../components/sections/home/HomePractice.astro';
+import HomeApproach from '../components/sections/home/HomeApproach.astro';
+import HomeInsights from '../components/sections/home/HomeInsights.astro';
+import PracticeFaq from '../components/sections/practice/PracticeFaq.astro';
+
+const home = site.home;
+const insights = (await getInsights()).slice(0, 3).map((i) => ({
+  href: `/blog/${i.data.slug}`,
+  category: i.data.category,
+  readTime: i.data.read_time,
+  title: i.data.title,
+  excerpt: i.data.excerpt,
+  cover: i.data.cover,
+  coverAlt: i.data.cover_alt,
+}));
+---
+<Base route="/">
+  <HomeHero {...home.hero} />
+  <HomeHeroStage {...home.stage} />
+  <HomePractice {...home.practice} />
+  <HomeApproach {...home.approach} />
+  <HomeInsights {...home.insights} items={insights} />
+  <PracticeFaq {...home.faq} />
+</Base>

@@ -1,0 +1,74 @@
+---
+/**
+ * Framer "FAQ Item" (ref/comp/FAQ Item.txt, wM4p6lZac). Variables: Question (C4dNW277B),
+ * Answer (c9QfUrqwZ); variant Open / Closed (Phone variants below 810px).
+ * Toggle in scripts/fx/faq.js. On live the item's height switches at once; opening reveals the
+ * answer over 0.45s, ease [0.23, 1, 0.32, 1] (height and opacity); closing collapses it.
+ * Paddings: question row 20/20 (Open: 20/8); Phone closed 24/24; answer bottom 32 (Phone closed 24).
+ */
+interface Props {
+  question: string;
+  answer: string;
+  open?: boolean;
+  class?: string;
+}
+const { question, answer, open = false, class: cls } = Astro.props;
+---
+<div class:list={['fq', open && 'is-open', cls]} data-fx="faq">
+  <button class="fq-row" type="button" aria-expanded={open ? 'true' : 'false'}>
+    <span class="fq-q t-heading-h5">{question}</span>
+    <span class="fq-icon" aria-hidden="true">
+      <span class="fq-bar fq-bar-h"></span>
+      <span class="fq-bar fq-bar-v"></span>
+    </span>
+  </button>
+  <div class="fq-answer">
+    <div class="fq-inner">
+      <p class="fq-a t-body-m">{answer}</p>
+    </div>
+  </div>
+  <div class="fq-divider"></div>
+</div>
+<style>
+  .fq {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    overflow: clip;
+    background: var(--bg);
+  }
+  .fq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    padding: 20px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fq.is-open .fq-row { padding: 20px 0 8px; }
+  .fq-q { flex: 1 0 0; width: 1px; color: var(--brown); user-select: none; }
+  .fq-icon { position: relative; flex: none; width: 40px; height: 40px; border-radius: 99px; overflow: clip; box-shadow: inset 0 0 0 1px var(--line); }
+  .fq-bar { position: absolute; top: 50%; left: 50%; border-radius: 2px; background: var(--brown); transform: translate(-50%, -50%); }
+  .fq-bar-h { width: 12px; height: 2px; }
+  .fq-bar-v { width: 2px; height: 12px; }
+  .fq.is-open .fq-bar-v { display: none; }
+  .fq-answer { width: 100%; height: 0; opacity: 0; overflow: clip; }
+  .fq.is-open .fq-answer { height: auto; opacity: 1; }
+  .fq-inner { width: 100%; padding: 0 0 32px; }
+  .fq-a { width: 100%; max-width: 560px; color: var(--soft); user-select: none; }
+  .fq-divider { width: 100%; height: 4px; flex: none; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); box-sizing: border-box; }
+  .fq-row:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+  @media (max-width: 809.98px) {
+    .fq-row { padding: 24px 0; }
+    .fq-inner { padding-bottom: 24px; }
+    .fq.is-open .fq-row { padding: 20px 0; }
+    .fq.is-open .fq-inner { padding-bottom: 32px; }
+  }
+</style>

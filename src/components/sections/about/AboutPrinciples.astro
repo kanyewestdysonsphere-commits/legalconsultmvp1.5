@@ -1,0 +1,54 @@
+---
+/**
+ * About "Principles": label column (Pill + H3, 440px) and numbered rows with hairlines.
+ * Tablet and Phone stack the two columns.
+ */
+import Pill from '../../ui/Pill.astro';
+interface Props {
+  pill: string;
+  heading: string;
+  items: { number: string; title: string; text: string }[];
+}
+const { pill, heading, items } = Astro.props;
+---
+<section class="apr">
+  <div class="apr-label">
+    <Pill label={pill} border="muted" />
+    <h3 class="apr-heading t-heading-h3">{heading}</h3>
+  </div>
+  <div class="apr-rows">
+    {items.map((it, i) => (
+      <Fragment>
+        {i > 0 && <div class="apr-line" />}
+        <div class="apr-row">
+          {it.number && <p class="apr-num t-label">{it.number}</p>}
+          <div class="apr-text">
+            <h4 class="apr-title t-heading-h4">{it.title}</h4>
+            <p class="apr-desc t-body-m">{it.text}</p>
+          </div>
+        </div>
+      </Fragment>
+    ))}
+  </div>
+</section>
+<style>
+  .apr { display: flex; align-items: flex-start; gap: 80px; width: 100%; max-width: 1320px; padding: 120px 20px; }
+  .apr-label { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 440px; flex: none; }
+  .apr-heading { width: 100%; color: var(--brown); }
+  .apr-rows { display: flex; flex-direction: column; flex: 1 0 0; min-width: 0; }
+  .apr-line { width: 100%; height: 1px; flex: none; background: var(--line); }
+  .apr-row { display: flex; align-items: flex-start; gap: 32px; width: 100%; padding: 24px 0; }
+  .apr-num { flex: none; color: var(--soft); }
+  .apr-text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex: 1 0 0; min-width: 0; }
+  .apr-title { width: 100%; color: var(--brown); }
+  .apr-desc { width: 560px; max-width: 100%; color: var(--soft); }
+  @media (max-width: 1439.98px) {
+    .apr { flex-direction: column; gap: 56px; padding: 80px 20px; }
+    .apr-label { width: 100%; }
+    .apr-rows { flex: none; width: 100%; }
+  }
+  @media (max-width: 809.98px) {
+    .apr { gap: 40px; padding: 64px 20px; }
+    .apr-text { gap: 10px; }
+  }
+</style>

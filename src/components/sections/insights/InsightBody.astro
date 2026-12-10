@@ -1,0 +1,136 @@
+---
+/**
+ * Insight "Article body" (zh75DN1QT): sticky side column (author, share, Article Index) and the
+ * text column (five numbered sections with a pull quote after the third, then the disclaimer).
+ * Tablet and phone stack the columns, unstick the side column and hide the Article Index.
+ */
+import ArticleIndex from '../../ui/ArticleIndex.astro';
+import InsightShare from './InsightShare.astro';
+interface Props {
+  author: { name: string; role: string; photo: string; photoAlt?: string } | undefined;
+  share: { label: string; copy: { label: string; copied: string; ariaLabel: string }; links: { label: string; href: string }[] };
+  indexLabel: string;
+  sections: { id: string; number: string; title: string; text: string }[];
+  quote: string;
+  disclaimer: string;
+}
+const { author, share, indexLabel, sections, quote, disclaimer } = Astro.props;
+const before = sections.slice(0, 3);
+const after = sections.slice(3);
+---
+<section class="idb">
+  <aside class="idb-side">
+    {author && (
+      <div class="idb-author">
+        <img class="idb-avatar" src={author.photo} alt={author.photoAlt ?? ''} width="56" height="56" loading="lazy" decoding="async" />
+        <div class="idb-name">
+          <p class="idb-author-name t-body-m">{author.name}</p>
+          <p class="idb-author-role t-body-s">{author.role}</p>
+        </div>
+      </div>
+    )}
+    <div class="idb-hairline"></div>
+    <InsightShare label={share.label} copy={share.copy} links={share.links} />
+    <div class="idb-hairline"></div>
+    <div class="idb-index">
+      <ArticleIndex label={indexLabel} items={sections.map((s) => ({ title: s.title, href: `#${s.id}` }))} />
+    </div>
+  </aside>
+  <div class="idb-text">
+    {before.map((s) => (
+      <div class="idb-section" id={s.id}>
+        <div class="idb-heading">
+          <p class="idb-number t-body-s">{s.number}</p>
+          <h4 class="idb-section-title t-heading-h4">{s.title}</h4>
+        </div>
+        <div class="idb-para"><p class="idb-para-text t-body-l">{s.text}</p></div>
+      </div>
+    ))}
+    <div class="idb-quote">
+      <div class="idb-bar"></div>
+      <h3 class="idb-quote-text idb-quote-d t-heading-h3">{quote}</h3>
+      <h4 class="idb-quote-text idb-quote-p t-heading-h4">{quote}</h4>
+    </div>
+    {after.map((s) => (
+      <div class="idb-section" id={s.id}>
+        <div class="idb-heading">
+          <p class="idb-number t-body-s">{s.number}</p>
+          <h4 class="idb-section-title t-heading-h4">{s.title}</h4>
+        </div>
+        <div class="idb-para"><p class="idb-para-text t-body-l">{s.text}</p></div>
+      </div>
+    ))}
+    <div class="idb-disclaimer"><p class="idb-disclaimer-text t-body-s">{disclaimer}</p></div>
+  </div>
+</section>
+
+<style>
+  .idb {
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 80px 20px 120px;
+  }
+  .idb-side {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    width: 300px;
+    flex: none;
+  }
+  .idb-author { display: flex; align-items: center; gap: 16px; width: 100%; }
+  .idb-avatar { width: 56px; height: 56px; flex: none; border-radius: 99px; object-fit: cover; }
+  .idb-name { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .idb-author-name { color: var(--brown); white-space: nowrap; }
+  .idb-author-role { color: var(--soft); white-space: nowrap; }
+  .idb-hairline { width: 100%; height: 1px; flex: none; background: var(--line); }
+  .idb-index { width: 100%; }
+  .idb-text { display: flex; flex-direction: column; align-items: flex-start; flex: 1 0 0; min-width: 0; }
+  .idb-section { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; padding: 0 0 64px; }
+  .idb-heading { display: flex; align-items: center; gap: 20px; width: 100%; }
+  .idb-number { color: var(--soft); white-space: nowrap; }
+  .idb-section-title { flex: 1 0 0; min-width: 0; color: var(--brown); }
+  .idb-para { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 0 0 0 40px; }
+  .idb-para-text { width: 100%; max-width: 720px; color: var(--brown); }
+  .idb-quote { display: flex; align-items: flex-start; gap: 32px; width: 100%; padding: 64px 0; }
+  .idb-bar { width: 3px; height: 150px; flex: none; background: var(--on-brown-muted); }
+  .idb-quote-text { flex: 1 0 0; min-width: 0; max-width: 700px; color: var(--brown); }
+  .idb-quote-p { display: none; }
+  .idb-disclaimer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 24px 28px;
+    border-radius: 16px;
+  }
+  .idb-disclaimer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--line);
+    pointer-events: none;
+  }
+  .idb-disclaimer-text { width: 100%; max-width: 700px; color: var(--soft); }
+  @media (max-width: 1439.98px) {
+    .idb { flex-direction: column; gap: 48px; padding: 56px 20px 80px; }
+    .idb-side { position: relative; top: auto; width: 100%; }
+    .idb-index { display: none; }
+    .idb-text { flex: none; width: 100%; }
+  }
+  @media (max-width: 809.98px) {
+    .idb { padding: 40px 20px 64px; }
+    .idb-para { padding: 0; }
+    .idb-quote { gap: 20px; padding: 40px 0; }
+    .idb-bar { height: 110px; }
+    .idb-quote-d { display: none; }
+    .idb-quote-p { display: block; }
+  }
+</style>

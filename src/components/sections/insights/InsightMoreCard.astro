@@ -1,0 +1,35 @@
+---
+/** Insight "More notes card" (FabdDSwuP): dark card linking back to /insights with the Light Button. */
+import Button from '../../ui/Button.astro';
+interface Props {
+  title: string;
+  description: string;
+  button: { label: string; href: string };
+}
+const { title, description, button } = Astro.props;
+---
+<div class="idm">
+  <div class="idm-copy">
+    <h3 class="idm-title t-heading-h3">{title}</h3>
+    <p class="idm-desc t-body-l">{description}</p>
+  </div>
+  <Button label={button.label} href={button.href} variant="light" />
+</div>
+
+<style>
+  .idm {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    height: 524px;
+    padding: 40px 32px 32px;
+    background: var(--brown);
+    border-radius: 16px;
+    overflow: clip;
+  }
+  .idm-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; width: 100%; }
+  .idm-title { color: var(--on-brown); width: 100%; }
+  .idm-desc { color: var(--on-brown-muted); width: 100%; }
+</style>

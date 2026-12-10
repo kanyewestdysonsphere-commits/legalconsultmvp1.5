@@ -12,7 +12,7 @@ tree: ## Show the project file tree (skips build and dependency folders)
 	@find . -type f -not -path './.git/*' -not -path '*/node_modules/*' -not -path '*/.next/*' -not -path '*/dist/*' | sort
 
 clean: ## Remove build output, caches, logs and temp files
-	rm -rf ./dist ./build ./out ./.next ./.nuxt ./.output ./.svelte-kit ./.turbo ./.cache ./coverage ./tmp ./temp ./logs
+	rm -rf ./dist ./build ./out ./.next ./.nuxt ./.output ./.svelte-kit ./.turbo ./.astro ./.cache ./coverage ./tmp ./temp ./logs
 	find . -type f \( -name '*.log' -o -name '*.tmp' -o -name '*.bak' -o -name '*.tsbuildinfo' \) -not -path './.git/*' -delete
 
 clean-deps: ## Remove installed dependencies (reinstall afterwards)

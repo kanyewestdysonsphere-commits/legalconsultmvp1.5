@@ -1,0 +1,57 @@
+---
+/**
+ * About "Consultant": the person behind the service, in the same two-column
+ * layout as AboutPrinciples. No portrait: a photo can be added later as `photo`.
+ */
+import Pill from '../../ui/Pill.astro';
+interface Props {
+  pill: string;
+  name: string;
+  role: string;
+  points: string[];
+  photo?: string;
+}
+const { pill, name, role, points, photo } = Astro.props;
+---
+<section class="aco">
+  <div class="aco-label">
+    <Pill label={pill} border="muted" />
+    <h3 class="aco-name t-heading-h3">{name}</h3>
+    <p class="aco-role t-body-l">{role}</p>
+  </div>
+  <div class="aco-card">
+    {photo
+      ? <img class="aco-photo" src={photo} alt={`Portret ${name}`} width="96" height="96" loading="lazy" decoding="async" />
+      : <img class="aco-photo" src="/brand/lc-avatar.svg" alt="" width="96" height="96" loading="lazy" decoding="async" />}
+    <ul class="aco-points">
+      {points.map((p, i) => (
+        <li class="aco-point t-heading-h4">
+          {i === 1 && (
+            <svg class="aco-flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#D52B1E" /><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff" /></svg>
+          )}
+          {p}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .aco { display: flex; align-items: flex-start; gap: 80px; width: 100%; max-width: 1320px; padding: 40px 20px 0; }
+  .aco-label { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 440px; flex: none; }
+  .aco-label :global(.pill) { margin-bottom: 8px; }
+  .aco-name { color: var(--brown); }
+  .aco-role { color: var(--soft); }
+  .aco-card { display: flex; align-items: center; gap: 40px; flex: 1 0 0; min-width: 0; padding: 40px; border-radius: 16px; background: var(--card); }
+  .aco-photo { width: 96px; height: 96px; flex: none; border-radius: 99px; object-fit: cover; }
+  .aco-points { display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .aco-point { display: flex; align-items: center; gap: 14px; color: var(--brown); }
+  .aco-flag { width: 28px; height: 28px; flex: none; }
+  @media (max-width: 1439.98px) {
+    .aco { flex-direction: column; gap: 40px; padding: 40px 20px 0; }
+    .aco-label { width: 100%; }
+    .aco-card { flex: none; width: 100%; }
+  }
+  @media (max-width: 809.98px) {
+    .aco-card { flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 24px; }
+  }
+</style>

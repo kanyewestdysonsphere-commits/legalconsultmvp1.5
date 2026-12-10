@@ -1,0 +1,119 @@
+---
+/**
+ * Framer "Button" (ref/comp/Button.txt). Props = the Framer variables
+ * (Label XyO79yEME, Link inarT6Hhb) plus the variant.
+ * - primary: brown fill, 1px brown border, on-brown label and arrow.
+ * - outline: same with the fill at opacity 0, brown label and arrow.
+ * - light:   on-brown fill and border, brown label and arrow.
+ * Hover (Framer gesture variants): the fill shrinks to the 48px arrow box on the
+ * right and the label turns brown. Every change tweens 0.6s, ease [0.21, 0.61, 0.35, 1].
+ * Content: 48px tall, 26px left padding, 14px gap, 48x48 arrow box.
+ * Renders an <a> with href, a <span> with asSpan (inside a parent link), otherwise a <button>.
+ */
+interface Props {
+  label: string;
+  href?: string;
+  variant?: 'primary' | 'outline' | 'light';
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  newTab?: boolean;
+  /** Render a plain <span> (the button sits inside a parent link). */
+  asSpan?: boolean;
+}
+const { label, href, variant = 'primary', type = 'button', class: cls, newTab = false, asSpan = false } = Astro.props;
+const classes = ['btn', 'btn-' + variant, cls];
+---
+{href ? (
+  <a class:list={classes} href={href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}>
+    <span class="btn-fill" />
+    <span class="btn-content">
+      <span class="btn-label t-button">{label}</span>
+      <span class="btn-arrow t-button" aria-hidden="true">→</span>
+    </span>
+  </a>
+) : asSpan ? (
+  <span class:list={classes}>
+    <span class="btn-fill" />
+    <span class="btn-content">
+      <span class="btn-label t-button">{label}</span>
+      <span class="btn-arrow t-button" aria-hidden="true">→</span>
+    </span>
+  </span>
+) : (
+  <button class:list={classes} type={type}>
+    <span class="btn-fill" />
+    <span class="btn-content">
+      <span class="btn-label t-button">{label}</span>
+      <span class="btn-arrow t-button" aria-hidden="true">→</span>
+    </span>
+  </button>
+)}
+<style>
+  .btn {
+    --btn-ease: 0.6s cubic-bezier(0.21, 0.61, 0.35, 1);
+    --btn-ink: var(--ink);
+    --btn-ink-hover: var(--orange-ink);
+    --btn-fill: var(--orange);
+    --btn-line: var(--orange);
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    overflow: clip;
+    background: none;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Framer border: an overlay that takes no layout space. */
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--btn-line);
+    pointer-events: none;
+    transition: box-shadow var(--btn-ease);
+  }
+  .btn-outline { --btn-ink: var(--brown); }
+  .btn-light { --btn-ink: var(--brown); --btn-fill: var(--on-brown); --btn-line: var(--on-brown); }
+  .btn-fill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 99px;
+    background-color: var(--btn-fill);
+    transition: width var(--btn-ease), background-color var(--btn-ease);
+  }
+  .btn-outline .btn-fill { opacity: 0; }
+  .btn-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 48px;
+    padding: 0 0 0 26px;
+  }
+  .btn-label { white-space: nowrap; color: var(--btn-ink); transition: color var(--btn-ease); }
+  .btn-arrow {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--btn-ink);
+    transition: color var(--btn-ease);
+  }
+  @media (hover: hover) {
+    .btn:hover .btn-fill { width: 48px; }
+    .btn:hover .btn-label { color: var(--btn-ink-hover); }
+  }
+</style>

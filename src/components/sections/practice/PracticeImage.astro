@@ -1,0 +1,36 @@
+---
+/**
+ * Companies / Funds "Image" section (Framer fOQFjS5bd): full-width cover, 520 / 400 / 260 tall.
+ * Appear: y48 0.9s.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+const { src, alt, width, height } = Astro.props;
+---
+<section class="pim-section">
+  <div class="pim-cover" data-fx="appear" style="--ap-y:48px;--ap-dur:0.9s;--ap-delay:0s">
+    <img class="pim-img" src={src} alt={alt} width={width} height={height} loading="eager" decoding="async" />
+  </div>
+</section>
+<style>
+  .pim-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1320px;
+    padding: 0 20px;
+  }
+  .pim-cover { position: relative; width: 100%; height: 520px; border-radius: 16px; overflow: clip; }
+  .pim-img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: inherit; }
+  @media (max-width: 1439.98px) {
+    .pim-cover { height: 400px; }
+  }
+  @media (max-width: 809.98px) {
+    .pim-cover { height: 260px; border-radius: 12px; }
+  }
+</style>

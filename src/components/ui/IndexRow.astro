@@ -1,0 +1,97 @@
+---
+/**
+ * Framer "Index Row" component (abIOTpa9C). Variants by breakpoint:
+ * Desktop "Default" (hover = "Variant"), Tablet "Variant 2", Phone "Variant 3".
+ * Hover (gesture on the row): card fill, thumb fades in, arrow turns brown; tween 0.4s ease [0.21, 0.61, 0.35, 1].
+ * Rendered inside the page's link wrapper ("Index item").
+ */
+interface Props {
+  number: string;
+  title: string;
+  practice: string;
+  year: string;
+  outcome: string;
+  cover?: string;
+  coverAlt?: string;
+  arrow: string;
+}
+const { number, title, practice, year, outcome, cover, coverAlt = '', arrow } = Astro.props;
+---
+<div class="ir-row">
+  <div class="ir-no"><p class="t-body-s">{number}</p></div>
+  <div class="ir-matter"><h4 class="ir-title">{title}</h4></div>
+  <div class="ir-practice"><p class="t-body-m">{practice}</p></div>
+  <div class="ir-year"><p class="t-body-m">{year}</p></div>
+  <div class="ir-outcome"><p class="t-body-m">{outcome}</p></div>
+  <div class="ir-right">
+    <div class="ir-thumb">{cover && <img src={cover} alt={coverAlt} width="1000" height="750" loading="lazy" decoding="async" />}</div>
+    <div class="ir-arrow"><p class="t-body-m">{arrow}</p></div>
+  </div>
+</div>
+<style>
+  .ir-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background-color: rgba(242, 242, 242, 0);
+    color: var(--brown);
+    cursor: pointer;
+    transition: background-color 0.4s cubic-bezier(0.21, 0.61, 0.35, 1);
+  }
+  .ir-no, .ir-matter, .ir-practice, .ir-year, .ir-outcome { display: flex; align-items: center; min-width: 0; }
+  .ir-no { flex: none; width: 80px; color: var(--soft); }
+  .ir-matter { flex: 1 0 0; }
+  .ir-title {
+    width: 100%;
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.25em;
+    font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+    color: var(--brown);
+  }
+  .ir-practice { flex: none; width: 170px; }
+  .ir-year { flex: none; width: 90px; }
+  .ir-outcome { flex: none; width: 220px; }
+  .ir-right { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 24px; width: 208px; }
+  .ir-thumb { width: 130px; height: 86px; border-radius: 10px; overflow: clip; opacity: 0; transition: opacity 0.4s cubic-bezier(0.21, 0.61, 0.35, 1); }
+  .ir-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .ir-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    background-color: rgba(73, 55, 55, 0);
+    color: var(--brown);
+    transition: background-color 0.4s cubic-bezier(0.21, 0.61, 0.35, 1), box-shadow 0.4s cubic-bezier(0.21, 0.61, 0.35, 1), color 0.4s cubic-bezier(0.21, 0.61, 0.35, 1);
+  }
+  @media (hover: hover) and (min-width: 1440px) {
+    .ir-row:hover { background-color: var(--card); }
+    .ir-row:hover .ir-thumb { opacity: 1; }
+    .ir-row:hover .ir-arrow { background-color: var(--brown); box-shadow: inset 0 0 0 1px var(--brown); color: var(--on-brown); }
+  }
+  /* Tablet: "Variant 2" */
+  @media (max-width: 1439.98px) {
+    .ir-row { padding: 18px 16px; }
+    .ir-no { width: 56px; }
+    .ir-practice { width: 130px; }
+    .ir-year { display: none; }
+    .ir-outcome { width: 170px; }
+    .ir-right { display: none; }
+  }
+  /* Phone: "Variant 3" */
+  @media (max-width: 809.98px) {
+    .ir-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 16px; }
+    .ir-no { width: 100%; }
+    .ir-matter { flex: none; width: 100%; }
+    .ir-practice { display: none; }
+    .ir-outcome { width: 100%; }
+  }
+</style>

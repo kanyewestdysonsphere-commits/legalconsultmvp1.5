@@ -1,0 +1,45 @@
+---
+/**
+ * The small rounded label above section headings (Framer "Pill" frames):
+ * 6px 12px padding, radius 99, 1px border overlay, Label text style.
+ * border: soft = hVHa5f464, skin = gcnakXzFZ, muted = GQUIOM10H.
+ * tone: brown = LYAJOthkS text, light = QCiksaaMc text (on the dark CTA).
+ * Extra attributes (data-fx, style for the appear pose) pass through to the root.
+ */
+interface Props {
+  label: string;
+  border?: 'soft' | 'skin' | 'muted';
+  tone?: 'brown' | 'light';
+  class?: string;
+  [attr: string]: unknown;
+}
+const { label, border = 'soft', tone = 'brown', class: cls, ...rest } = Astro.props;
+---
+<div class:list={['pill', 'pill-' + border, tone === 'light' && 'pill-light', cls]} {...rest}>
+  <p class="pill-text t-label">{label}</p>
+</div>
+<style>
+  .pill {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    padding: 6px 12px;
+    border-radius: 99px;
+    color: var(--orange-ink);
+  }
+  .pill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--pill-line, var(--soft));
+    pointer-events: none;
+  }
+  .pill-skin { --pill-line: var(--skin); }
+  .pill-muted { --pill-line: var(--on-brown-muted); }
+  .pill-light { color: var(--on-brown); }
+  .pill-text { white-space: nowrap; }
+</style>

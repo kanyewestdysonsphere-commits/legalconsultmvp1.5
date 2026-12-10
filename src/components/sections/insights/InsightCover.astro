@@ -1,0 +1,21 @@
+---
+/** Insight "Cover" (BhbImRWGR): full-width CMS cover, 560 / 400 / 240px tall, radius 16. */
+interface Props {
+  src: string;
+  alt?: string;
+}
+const { src, alt = '' } = Astro.props;
+---
+<section class="idc">
+  <div class="idc-frame">
+    <img class="idc-img" src={src} alt={alt} width="1280" height="960" decoding="async" fetchpriority="high" />
+  </div>
+</section>
+
+<style>
+  .idc { display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: 1320px; padding: 0 20px; }
+  .idc-frame { width: 100%; height: 560px; border-radius: 16px; overflow: clip; }
+  .idc-img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+  @media (max-width: 1439.98px) { .idc-frame { height: 400px; } }
+  @media (max-width: 809.98px) { .idc-frame { height: 240px; } }
+</style>

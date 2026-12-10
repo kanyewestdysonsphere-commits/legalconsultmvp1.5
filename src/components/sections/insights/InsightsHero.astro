@@ -1,0 +1,55 @@
+---
+/** Insights "Hero" (bqP9BqYIQ): title, two facts and the intro line. */
+interface Props {
+  title: string;
+  facts: { value: string; label: string }[];
+  intro: string;
+}
+const { title, facts, intro } = Astro.props;
+---
+<section class="ish">
+  <h1 class="ish-title t-heading-h1">{title}</h1>
+  <div class="ish-row">
+    <div class="ish-facts">
+      {facts.map((f) => (
+        <div class="ish-fact">
+          <h3 class="ish-value t-heading-h3">{f.value}</h3>
+          <p class="ish-label t-body-s">{f.label}</p>
+        </div>
+      ))}
+    </div>
+    <div class="ish-desc">
+      <p class="ish-intro t-body-l">{intro}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ish {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 40px 20px 80px;
+  }
+  .ish-title { color: var(--brown); }
+  .ish-row { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
+  .ish-facts { display: flex; align-items: flex-start; gap: 64px; }
+  .ish-fact { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .ish-value { color: var(--brown); white-space: nowrap; }
+  .ish-label { color: var(--soft); white-space: nowrap; }
+  .ish-desc { display: flex; justify-content: center; align-items: center; width: 440px; overflow: clip; }
+  .ish-intro { flex: 1 0 0; color: var(--brown); }
+  @media (max-width: 1439.98px) {
+    .ish-row { flex-direction: column; justify-content: flex-start; gap: 40px; }
+    .ish-facts { gap: 40px; }
+  }
+  @media (max-width: 809.98px) {
+    .ish { gap: 36px; padding: 24px 16px 48px; }
+    .ish-row { gap: 32px; }
+    .ish-facts { flex-direction: column; gap: 28px; }
+    .ish-desc { width: 100%; }
+  }
+</style>

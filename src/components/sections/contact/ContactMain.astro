@@ -1,0 +1,10 @@
+---
+/** Contact "Main" section: Info column (440px) beside the form folder; stacked on Tablet and Phone. */
+interface Props {}
+---
+<section class="cmn"><slot /></section>
+<style>
+  .cmn { display: flex; align-items: flex-start; gap: 80px; width: 100%; max-width: 1320px; padding: 0 20px 120px; }
+  @media (max-width: 1439.98px) { .cmn { flex-direction: column; gap: 64px; padding-bottom: 100px; } }
+  @media (max-width: 809.98px) { .cmn { gap: 56px; padding-bottom: 72px; } }
+</style>

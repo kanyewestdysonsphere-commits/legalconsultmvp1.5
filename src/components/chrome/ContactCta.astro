@@ -1,0 +1,203 @@
+---
+/**
+ * "Contact" section of the Main Layout's "CTA and Footer" (ref/tree/main-layout.txt,
+ * template variable "Show CTA" JWwqdWxSH): pitch (pill, two-line H2, email link)
+ * and the "Form folder" (tab, card body with the contact form).
+ * Desktop: row, space-between, 120px 20px 40px padding, folder 620px.
+ * Tablet: column, gap 56, padding 80px 20px 40px, folder full width.
+ * Phone: gap 48, body padding 24px 20px 28px, fields and consent stacked.
+ * Appear: Pitch y 32, 0.9s; Form folder y 48, 1s, delay 0.15s (onInView).
+ * The form posts through scripts/fx/form.js, which sets data-state on the Submit Button.
+ */
+import Pill from '../ui/Pill.astro';
+import SubmitButton from '../ui/SubmitButton.astro';
+import tab from '../../icons/form-tab.svg?raw';
+
+interface FormCopy { action?: string; name: string; email: string; message: string; consent: string; submit: string; sending: string; success: string; error: string }
+interface Props {
+  pill: string;
+  heading: string[];
+  emailIntro: string;
+  emailLabel: string;
+  emailHref: string;
+  tabLabel: string;
+  form: FormCopy;
+}
+const { pill, heading, emailIntro, emailLabel, emailHref, tabLabel, form } = Astro.props;
+---
+<section class="ctc" id="contact">
+  <div class="ctc-content">
+    <div class="ctc-pitch" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s">
+      <Pill label={pill} border="muted" tone="light" />
+      <h2 class="ctc-heading t-heading-h2">
+        {heading.map((line) => (
+          <span class="ctc-line">{line}</span>
+        ))}
+      </h2>
+      <div class="ctc-email">
+        <p class="ctc-intro t-body-m">{emailIntro}</p>
+        <a class="ctc-email-link" href={emailHref} target="_blank" rel="noopener">
+          <span class="ctc-email-text t-body-l">{emailLabel}</span>
+        </a>
+      </div>
+    </div>
+    <div class="ctc-folder" data-fx="appear" style="--ap-y:48px;--ap-dur:1s;--ap-delay:0.15s">
+      <span class="ctc-tab" set:html={tab} />
+      <div class="ctc-body">
+        <form class="ctc-form" data-fx="form" method="post" data-action={form.action ?? ''}>
+          <div class="ctc-row">
+            <div class="ctc-field">
+              <input class="ctc-input" type="text" name="name" placeholder={form.name} aria-label={form.name} autocomplete="name" required />
+            </div>
+            <div class="ctc-field">
+              <input class="ctc-input" type="email" name="email" placeholder={form.email} aria-label={form.email} autocomplete="email" required />
+            </div>
+          </div>
+          <div class="ctc-field ctc-field-area">
+            <textarea class="ctc-input ctc-area" name="message" placeholder={form.message} aria-label={form.message} />
+          </div>
+          <div class="ctc-send">
+            <label class="ctc-consent">
+              <input class="ctc-check" type="checkbox" name="consent" required />
+              <span class="ctc-consent-text t-body-s">{form.consent}</span>
+            </label>
+            <SubmitButton label={form.submit} sending={form.sending} success={form.success} error={form.error} />
+          </div>
+        </form>
+      </div>
+      <p class="ctc-tab-label t-body-s">{tabLabel}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .ctc {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    overflow: clip;
+  }
+  .ctc-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1320px;
+    padding: 120px 20px 40px;
+  }
+  .ctc-pitch { display: flex; flex: 1 0 0; flex-direction: column; align-items: flex-start; gap: 36px; min-width: 0; }
+  .ctc-heading { display: flex; flex-direction: column; align-items: flex-start; width: 100%; color: var(--on-brown); }
+  .ctc-line { display: block; width: max-content; max-width: 100%; }
+  .ctc-email { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .ctc-intro { color: var(--on-brown); white-space: nowrap; }
+  .ctc-email-link { position: relative; display: flex; flex-direction: column; padding: 0 0 4px; color: var(--on-brown); }
+  .ctc-email-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 -1px 0 0 var(--on-brown);
+    pointer-events: none;
+  }
+  .ctc-email-text { white-space: pre; }
+
+  .ctc-folder { position: relative; display: flex; flex: none; flex-direction: column; align-items: flex-start; width: 620px; }
+  .ctc-tab { display: block; width: 178px; height: 34px; }
+  .ctc-body { display: flex; flex-direction: column; width: 100%; padding: 28px 32px 32px; border-radius: 0 16px 16px 16px; background-color: var(--card); }
+  .ctc-tab-label { position: absolute; top: 12px; left: 32px; color: var(--brown); white-space: nowrap; }
+  .ctc-form { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; width: 100%; margin: 0; }
+  .ctc-row { display: flex; align-items: flex-start; gap: 40px; width: 100%; }
+  .ctc-field {
+    position: relative;
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+    padding: 0 0 14px;
+    overflow: hidden;
+  }
+  .ctc-field::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 -1px 0 0 var(--line);
+    pointer-events: none;
+  }
+  .ctc-field:focus-within::after { box-shadow: inset 0 -1px 0 0 var(--brown); }
+  .ctc-field-area { flex: none; height: 96px; padding: 0; }
+  .ctc-input {
+    display: block;
+    flex: 1 1 0%;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font: 400 16px/22.4px 'Geist', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0em;
+    color: var(--brown);
+    caret-color: var(--brown);
+    overflow: clip;
+  }
+  .ctc-input:focus-visible { outline: none; }
+  .ctc-input::placeholder { color: var(--soft); opacity: 1; }
+  .ctc-area { display: flex; width: 100%; height: 96px; padding: 0 0 14px; resize: none; overflow: hidden auto; white-space: break-spaces; }
+  .ctc-send { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .ctc-consent { display: flex; align-items: flex-start; gap: 10px; width: 390px; cursor: pointer; }
+  .ctc-check {
+    position: relative;
+    display: flex;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: var(--bg);
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  .ctc-check::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M 4 8 L 6.5 10.5 L 11.5 5.5' fill='transparent' stroke-width='2' stroke='rgb(255, 255, 255)' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  }
+  .ctc-check::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .ctc-check:checked { background-color: var(--brown); }
+  .ctc-check:checked::before { opacity: 1; }
+  .ctc-check:focus::after { border-color: var(--brown); }
+  .ctc-consent-text { flex: 1 0 0; min-width: 0; color: var(--soft); }
+
+  @media (max-width: 1439.98px) {
+    .ctc-content { flex-direction: column; justify-content: flex-start; gap: 56px; padding: 80px 20px 40px; }
+    .ctc-pitch { flex: none; width: 100%; }
+    .ctc-folder { width: 100%; }
+  }
+  @media (max-width: 809.98px) {
+    .ctc-content { gap: 48px; }
+    .ctc-body { padding: 24px 20px 28px; }
+    .ctc-row { flex-direction: column; gap: 28px; }
+    .ctc-row .ctc-field { flex: none; }
+    .ctc-send { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 24px; }
+    .ctc-consent { width: 100%; }
+    .ctc-tab-label { left: 20px; }
+  }
+</style>

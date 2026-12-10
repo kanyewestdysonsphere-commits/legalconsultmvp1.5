@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PracticeHero from '../components/sections/practice/PracticeHero.astro';
+import PracticeImage from '../components/sections/practice/PracticeImage.astro';
+import PracticeFacts from '../components/sections/practice/PracticeFacts.astro';
+import PracticeServices from '../components/sections/practice/PracticeServices.astro';
+import PracticePricing from '../components/sections/practice/PracticePricing.astro';
+import PracticeFaq from '../components/sections/practice/PracticeFaq.astro';
+import site from '../content/site.json';
+const c = site.produse;
+---
+<Base route="/produse">
+  <PracticeHero {...c.hero} />
+  <PracticeImage {...c.image} />
+  <PracticeFacts facts={c.facts} />
+  <PracticeServices {...c.services} rowPad="24px" />
+  <PracticePricing {...c.pricing} tabX="32px" tabY="16px" />
+  <PracticeFaq {...c.faq} />
+</Base>

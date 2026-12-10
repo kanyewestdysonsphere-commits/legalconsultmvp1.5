@@ -1,0 +1,53 @@
+---
+/**
+ * The page hero shared by About, Contact, Terms and Privacy (Framer "Hero" section):
+ * H1 in two colours (brown + soft) and a Body/L lead pushed to the right.
+ * Appear: Headline y 32, 0.9s, delay 0.08s; Lead row y 32, 0.9s, delay 0.16s (onInView).
+ * wide: the H1 fills the row on Desktop (About); otherwise it is width auto there.
+ * pad: "about" = 40/80 padding on Desktop, "default" = 40/40.
+ */
+interface Props {
+  headline: string;
+  headlineSoft: string;
+  lead: string;
+  wide?: boolean;
+  pad?: 'about' | 'default';
+}
+const { headline, headlineSoft, lead, wide = false, pad = 'default' } = Astro.props;
+---
+<section class:list={['ih', pad === 'about' && 'ih-about', wide && 'ih-wide']}>
+  <div class="ih-headline" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s;--ap-delay:0.08s">
+    <h1 class="ih-h1 t-heading-h1"><span class="ih-main">{headline}</span><span class="ih-soft">{headlineSoft}</span></h1>
+  </div>
+  <div class="ih-lead-row" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s;--ap-delay:0.16s">
+    <p class="ih-lead t-body-l">{lead}</p>
+  </div>
+</section>
+<style>
+  .ih {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 56px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 40px 20px 40px;
+  }
+  .ih-about { padding-bottom: 80px; }
+  .ih-headline { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; width: 100%; }
+  .ih-h1 { flex: 0 1 auto; min-width: 0; color: var(--brown); }
+  .ih-wide .ih-h1 { flex: 1 0 0; }
+  .ih-soft { color: var(--orange-ink); }
+  .ih-lead-row { display: flex; justify-content: flex-end; align-items: flex-start; width: 100%; }
+  .ih-lead { width: 520px; max-width: 100%; color: var(--brown); }
+  @media (max-width: 1439.98px) {
+    .ih, .ih-about { gap: 40px; padding: 48px 20px 48px; }
+    .ih-wide .ih-h1 { flex: 0 1 auto; }
+  }
+  @media (max-width: 809.98px) {
+    .ih, .ih-about { gap: 32px; padding: 32px 20px 40px; }
+    .ih-h1, .ih-wide .ih-h1 { flex: 1 0 0; }
+    .ih-lead-row { justify-content: flex-start; }
+    .ih-lead { flex: 1 0 0; width: auto; }
+  }
+</style>

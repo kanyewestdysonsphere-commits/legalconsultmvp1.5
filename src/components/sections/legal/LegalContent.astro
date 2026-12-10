@@ -1,0 +1,60 @@
+---
+/**
+ * Terms / Privacy content: label column (Pill + H3 + note, 440px) and numbered rows
+ * (48px number, H4 title, Body/M text max 560px) separated by hairlines.
+ * Tablet and Phone stack the columns; Phone rows use a 32px number and 16px gap.
+ */
+import Pill from '../../ui/Pill.astro';
+interface Props {
+  pill: string;
+  heading: string;
+  note: string;
+  rows: { number: string; title: string; text: string }[];
+}
+const { pill, heading, note, rows } = Astro.props;
+---
+<section class="lgc">
+  <div class="lgc-label">
+    <Pill label={pill} border="muted" />
+    <h3 class="lgc-heading t-heading-h3">{heading}</h3>
+    <p class="lgc-note t-body-m">{note}</p>
+  </div>
+  <div class="lgc-rows">
+    {rows.map((r, i) => (
+      <Fragment>
+        {i > 0 && <div class="lgc-line" />}
+        <div class="lgc-row">
+          <p class="lgc-num t-label">{r.number}</p>
+          <div class="lgc-body">
+            <h4 class="lgc-title t-heading-h4">{r.title}</h4>
+            <p class="lgc-text t-body-m">{r.text}</p>
+          </div>
+        </div>
+      </Fragment>
+    ))}
+  </div>
+</section>
+<style>
+  .lgc { display: flex; align-items: flex-start; gap: 80px; width: 100%; max-width: 1320px; padding: 80px 20px 120px; }
+  .lgc-label { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 440px; flex: none; }
+  .lgc-heading, .lgc-note { width: 100%; }
+  .lgc-heading { color: var(--brown); }
+  .lgc-note { color: var(--soft); }
+  .lgc-rows { display: flex; flex-direction: column; flex: 1 0 0; min-width: 0; }
+  .lgc-line { width: 100%; height: 1px; flex: none; background: var(--line); }
+  .lgc-row { display: flex; align-items: flex-start; gap: 32px; width: 100%; padding: 32px 0; }
+  .lgc-num { width: 48px; flex: none; color: var(--soft); }
+  .lgc-body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; flex: 1 0 0; min-width: 0; }
+  .lgc-title { width: 100%; color: var(--brown); }
+  .lgc-text { width: 560px; max-width: 100%; color: var(--soft); }
+  @media (max-width: 1439.98px) {
+    .lgc { flex-direction: column; gap: 48px; padding: 40px 20px 80px; }
+    .lgc-label { width: 100%; }
+    .lgc-rows { flex: none; width: 100%; }
+  }
+  @media (max-width: 809.98px) {
+    .lgc { gap: 32px; }
+    .lgc-row { gap: 16px; padding: 24px 0; }
+    .lgc-num { width: 32px; }
+  }
+</style>

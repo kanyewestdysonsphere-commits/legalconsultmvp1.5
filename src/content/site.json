@@ -1,0 +1,835 @@
+{
+  "seo": {
+    "/": {
+      "title": "LegalConsult.md | Consultanță juridică",
+      "description": "Aplicăm cunoștințele străvechi ale legilor și finanțelor prin metodologii moderne. LegalConsult.md, fondat acum circa 12 ani.",
+      "image": "/og/legalconsult.png"
+    },
+    "/produse": {
+      "title": "Produse informative | LegalConsult.md",
+      "description": "Primul răspuns gratuit. Consultație scrisă 3 000 MDL, analiza ideii de afaceri 7 500 MDL, înregistrarea firmei 22 000 MDL. Prețuri fixe, confirmate în scris.",
+      "image": "/og/legalconsult.png"
+    },
+    "/despre": {
+      "title": "Despre noi | LegalConsult.md",
+      "description": "Consultanță juridică online pentru afaceri în Moldova, cu peste 30 de ani de experiență și practică elvețiană.",
+      "image": "/og/legalconsult.png"
+    },
+    "/blog": {
+      "title": "Blog | LegalConsult.md",
+      "description": "Note scurte despre întrebările pe care le primim: deschiderea firmei, taxe, angajați, acte. Informație generală, nu consultație juridică.",
+      "image": "/og/legalconsult.png"
+    },
+    "/blog/[slug]": {
+      "title": "Blog | LegalConsult.md",
+      "description": "O notă de la LegalConsult.md.",
+      "image": "/og/legalconsult.png"
+    },
+    "/contact": {
+      "title": "Contact | LegalConsult.md",
+      "description": "Scrieți-ne întrebarea. Un consultant vă răspunde gratuit cu pasul următor și prețul, dacă e nevoie de lucru.",
+      "image": "/og/legalconsult.png"
+    },
+    "/termeni": {
+      "title": "Termeni și condiții | LegalConsult.md",
+      "description": "Condițiile în care folosiți site-ul LegalConsult.md și ne contactați.",
+      "image": "/og/legalconsult.png"
+    },
+    "/confidentialitate": {
+      "title": "Confidențialitate | LegalConsult.md",
+      "description": "Cum prelucrăm datele personale pe care ni le trimiteți, conform Legii nr. 195/2024.",
+      "image": "/og/legalconsult.png"
+    },
+    "/404": {
+      "title": "Pagina nu a fost găsită | LegalConsult.md",
+      "description": "Pagina pe care o căutați nu există sau a fost mutată.",
+      "noindex": true,
+      "image": "/og/legalconsult.png"
+    }
+  },
+  "jsonLd": {
+    "site": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": [\"Organization\", \"LegalService\"], \"@id\": \"https://legalconsult.md/#organization\", \"name\": \"LegalConsult.md\", \"url\": \"https://legalconsult.md/\", \"description\": \"Consultanță juridică online pentru afaceri în Moldova. Primul răspuns e gratuit, iar prețul îl aflați înainte, fix și confirmat în scris.\", \"email\": \"office@legalconsult.md\", \"telephone\": \"+373 78 405 480\", \"areaServed\": \"MD\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"Strada Bănulescu Bodoni 27\", \"addressLocality\": \"Chișinău\", \"addressCountry\": \"MD\"}, \"contactPoint\": {\"@type\": \"ContactPoint\", \"contactType\": \"customer service\", \"email\": \"office@legalconsult.md\", \"telephone\": \"+373 78 405 480\", \"availableLanguage\": [\"Romanian\", \"Russian\"]}}, {\"@type\": \"WebSite\", \"@id\": \"https://legalconsult.md/#website\", \"url\": \"https://legalconsult.md/\", \"name\": \"LegalConsult.md\", \"inLanguage\": \"ro\", \"publisher\": {\"@id\": \"https://legalconsult.md/#organization\"}}]}",
+    "/despre": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"AboutPage\", \"@id\": \"https://legalconsult.md/despre#webpage\", \"url\": \"https://legalconsult.md/despre\", \"name\": \"Despre noi\", \"description\": \"Consultanță juridică online pentru afaceri în Moldova, cu peste 30 de ani de experiență și practică elvețiană.\", \"inLanguage\": \"ro\", \"isPartOf\": {\"@id\": \"https://legalconsult.md/#website\"}, \"about\": {\"@id\": \"https://legalconsult.md/#organization\"}, \"breadcrumb\": {\"@id\": \"https://legalconsult.md/despre#breadcrumb\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://legalconsult.md/despre#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Acasă\", \"item\": \"https://legalconsult.md/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Despre noi\", \"item\": \"https://legalconsult.md/despre\"}]}]}",
+    "/contact": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"ContactPage\", \"@id\": \"https://legalconsult.md/contact#webpage\", \"url\": \"https://legalconsult.md/contact\", \"name\": \"Contact\", \"description\": \"Scrieți-ne întrebarea. Un consultant vă răspunde gratuit cu pasul următor și prețul, dacă e nevoie de lucru.\", \"inLanguage\": \"ro\", \"isPartOf\": {\"@id\": \"https://legalconsult.md/#website\"}, \"about\": {\"@id\": \"https://legalconsult.md/#organization\"}, \"breadcrumb\": {\"@id\": \"https://legalconsult.md/contact#breadcrumb\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://legalconsult.md/contact#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Acasă\", \"item\": \"https://legalconsult.md/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Contact\", \"item\": \"https://legalconsult.md/contact\"}]}]}",
+    "/produse": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://legalconsult.md/produse#webpage\", \"url\": \"https://legalconsult.md/produse\", \"name\": \"Produse informative\", \"description\": \"Primul răspuns gratuit. Consultație scrisă 3 000 MDL, analiza ideii de afaceri 7 500 MDL, înregistrarea firmei 22 000 MDL. Prețuri fixe, confirmate în scris.\", \"inLanguage\": \"ro\", \"isPartOf\": {\"@id\": \"https://legalconsult.md/#website\"}, \"about\": {\"@id\": \"https://legalconsult.md/#organization\"}, \"breadcrumb\": {\"@id\": \"https://legalconsult.md/produse#breadcrumb\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://legalconsult.md/produse#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Acasă\", \"item\": \"https://legalconsult.md/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Produse informative\", \"item\": \"https://legalconsult.md/produse\"}]}]}",
+    "/blog": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"CollectionPage\", \"@id\": \"https://legalconsult.md/blog#webpage\", \"url\": \"https://legalconsult.md/blog\", \"name\": \"Blog\", \"description\": \"Note scurte despre întrebările pe care le primim: deschiderea firmei, taxe, angajați, acte. Informație generală, nu consultație juridică.\", \"inLanguage\": \"ro\", \"isPartOf\": {\"@id\": \"https://legalconsult.md/#website\"}, \"about\": {\"@id\": \"https://legalconsult.md/#organization\"}, \"breadcrumb\": {\"@id\": \"https://legalconsult.md/blog#breadcrumb\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://legalconsult.md/blog#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Acasă\", \"item\": \"https://legalconsult.md/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Blog\", \"item\": \"https://legalconsult.md/blog\"}]}]}",
+    "/termeni": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://legalconsult.md/termeni#webpage\", \"url\": \"https://legalconsult.md/termeni\", \"name\": \"Termeni și condiții\", \"description\": \"Condițiile în care folosiți site-ul LegalConsult.md și ne contactați.\", \"inLanguage\": \"ro\", \"isPartOf\": {\"@id\": \"https://legalconsult.md/#website\"}, \"about\": {\"@id\": \"https://legalconsult.md/#organization\"}, \"breadcrumb\": {\"@id\": \"https://legalconsult.md/termeni#breadcrumb\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://legalconsult.md/termeni#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Acasă\", \"item\": \"https://legalconsult.md/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Termeni și condiții\", \"item\": \"https://legalconsult.md/termeni\"}]}]}",
+    "/confidentialitate": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://legalconsult.md/confidentialitate#webpage\", \"url\": \"https://legalconsult.md/confidentialitate\", \"name\": \"Confidențialitate\", \"description\": \"Cum prelucrăm datele personale pe care ni le trimiteți, conform Legii nr. 195/2024.\", \"inLanguage\": \"ro\", \"isPartOf\": {\"@id\": \"https://legalconsult.md/#website\"}, \"about\": {\"@id\": \"https://legalconsult.md/#organization\"}, \"breadcrumb\": {\"@id\": \"https://legalconsult.md/confidentialitate#breadcrumb\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://legalconsult.md/confidentialitate#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Acasă\", \"item\": \"https://legalconsult.md/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Confidențialitate\", \"item\": \"https://legalconsult.md/confidentialitate\"}]}]}"
+  },
+  "about": {
+    "hero": {
+      "headline": "Pașii corecți",
+      "headlineSoft": " pentru afacerea dvs.",
+      "lead": "LegalConsult.md oferă consultanță juridică online pentru afaceri în Moldova. Vă spunem clar ce urmează, ce acte trebuie și cât costă, înainte să începem."
+    },
+    "cover": {
+      "src": "/assets/foto/catedrala.webp",
+      "alt": "Catedrala Mitropolitană din Chișinău, văzută din parc",
+      "width": 1200,
+      "height": 800
+    },
+    "facts": [
+      {
+        "value": "30+",
+        "label": "Ani de experiență"
+      },
+      {
+        "value": "0",
+        "label": "MDL pentru primul răspuns"
+      },
+      {
+        "value": "~12",
+        "label": "Ani de activitate"
+      },
+      {
+        "value": "2",
+        "label": "Limbi: română și rusă"
+      }
+    ],
+    "principles": {
+      "pill": "Principii",
+      "heading": "Patru lucruri pe care le respectăm",
+      "items": [
+        {
+          "number": "",
+          "title": "Vorbim pe înțeles.",
+          "text": "Nu aveți nevoie de termeni juridici ca să ne scrieți, iar răspunsul îl primiți la fel de clar."
+        },
+        {
+          "number": "",
+          "title": "Primul răspuns e gratuit.",
+          "text": "Aflați pasul următor și prețul fără să plătiți și fără să vă obligați la nimic."
+        },
+        {
+          "number": "",
+          "title": "Prețul îl aflați înainte.",
+          "text": "Prețurile sunt fixe și publice. Nu există costuri adăugate pe parcurs."
+        },
+        {
+          "number": "",
+          "title": "Confirmăm totul în scris.",
+          "text": "Ce facem, în cât timp și la ce preț, înainte să începem."
+        }
+      ]
+    },
+    "consultant": {
+      "pill": "Consultant",
+      "name": "Vadim Enicov",
+      "role": "Consilier Național",
+      "points": [
+        "30+ ani de experiență",
+        "Practică elvețiană în Moldova"
+      ]
+    },
+    "offices": {
+      "pill": "Birou",
+      "heading": "Unde ne găsiți",
+      "items": [
+        {
+          "tab": "Recepție",
+          "city": "Chișinău",
+          "street": "Strada Bănulescu Bodoni 27, Chișinău",
+          "phone": "+373 78 405 480",
+          "phoneHref": "tel:+37378405480",
+          "hours": "office@legalconsult.md"
+        }
+      ]
+    }
+  },
+  "contact": {
+    "hero": {
+      "headline": "Întrebați",
+      "headlineSoft": " gratuit",
+      "lead": "Scrieți ideea sau întrebarea. Un consultant vă spune gratuit pasul următor. Dacă e nevoie de lucru, aflați prețul fix înainte."
+    },
+    "details": [
+      {
+        "label": "E-mail",
+        "value": "office@legalconsult.md"
+      },
+      {
+        "label": "Telefon",
+        "value": "+373 78 405 480"
+      },
+      {
+        "label": "Adresă",
+        "value": "Strada Bănulescu Bodoni 27, Chișinău"
+      }
+    ],
+    "next": {
+      "title": "Ce urmează",
+      "steps": [
+        "Citim întrebarea dvs.",
+        "Vă sunăm sau vă scriem cu pasul următor, actele necesare și prețul.",
+        "Dacă ne încredințați lucrarea, confirmăm totul în scris."
+      ]
+    },
+    "form": {
+      "tab": "Formular:",
+      "action": "",
+      "fields": {
+        "name": {
+          "name": "name",
+          "placeholder": "Nume și prenume",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name"
+        },
+        "email": {
+          "name": "email",
+          "placeholder": "E-mail",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        },
+        "company": {
+          "name": "company",
+          "placeholder": "Firma (opțional)",
+          "type": "text",
+          "required": false,
+          "autocomplete": "organization"
+        },
+        "phone": {
+          "name": "phone",
+          "placeholder": "Telefon (opțional)",
+          "type": "tel",
+          "required": false,
+          "autocomplete": "tel"
+        }
+      },
+      "topic": {
+        "label": "Despre ce este vorba?",
+        "name": "topic",
+        "options": [
+          "Deschiderea firmei",
+          "Taxe",
+          "Angajați",
+          "Acte",
+          "Altceva"
+        ],
+        "checked": "Deschiderea firmei"
+      },
+      "message": {
+        "label": "Mesajul dvs.",
+        "name": "message",
+        "placeholder": "Scrieți ideea sau întrebarea cu cuvintele dvs. De exemplu: deschid un SRL, angajez primul om, ce taxe plătesc.",
+        "required": true
+      },
+      "consent": {
+        "name": "consent",
+        "label": "Sunt de acord să fiu contactat în legătură cu această întrebare.",
+        "required": true
+      },
+      "note": "Primul răspuns gratuit are caracter informativ și nu este consultație juridică.",
+      "submit": {
+        "label": "Trimite",
+        "sending": "Se trimite…",
+        "success": "Trimis",
+        "error": "Încercați din nou"
+      },
+      "noscript": "Activați JavaScript pentru a trimite formularul"
+    },
+    "offices": {
+      "pill": "Birou",
+      "heading": "Unde ne găsiți",
+      "items": [
+        {
+          "tab": "Recepție",
+          "city": "Chișinău",
+          "street": "Strada Bănulescu Bodoni 27, Chișinău",
+          "phone": "+373 78 405 480",
+          "phoneHref": "tel:+37378405480",
+          "hours": "office@legalconsult.md"
+        }
+      ]
+    }
+  },
+  "terms": {
+    "hero": {
+      "headline": "Termeni",
+      "headlineSoft": " și condiții",
+      "lead": "Aceste condiții se aplică atunci când folosiți site-ul sau ne contactați prin el. Versiune de lucru, decembrie 2026."
+    },
+    "pill": "Juridic",
+    "heading": "Regulile de folosire a site-ului",
+    "note": "Întrebări? Scrieți-ne la office@legalconsult.md.",
+    "rows": [
+      {
+        "number": "01",
+        "title": "Acceptarea condițiilor",
+        "text": "Folosind site-ul sau contactând LegalConsult.md prin el, sunteți de acord cu aceste condiții. Dacă nu sunteți de acord, vă rugăm să nu folosiți site-ul."
+      },
+      {
+        "number": "02",
+        "title": "Ce este acest site",
+        "text": "Site-ul prezintă serviciile noastre și publică note cu caracter general. Informațiile de pe site nu sunt consultație juridică și nu trebuie folosite pentru un caz anume."
+      },
+      {
+        "number": "03",
+        "title": "Primul răspuns gratuit",
+        "text": "Primul răspuns gratuit are caracter informativ și nu este consultație juridică. Este o primă orientare: un răspuns clar, pasul următor și prețul, dacă e nevoie de lucru."
+      },
+      {
+        "number": "04",
+        "title": "Când începe colaborarea",
+        "text": "Un mesaj trimis prin site nu creează o relație contractuală. Consultația și celelalte lucrări plătite încep doar după ce vă confirmăm în scris ce facem, în cât timp și la ce preț."
+      },
+      {
+        "number": "05",
+        "title": "Prețuri",
+        "text": "Prețurile afișate sunt fixe pentru serviciile descrise. Prețul pentru lucrarea dvs. vi-l confirmăm în scris înainte să începem."
+      },
+      {
+        "number": "06",
+        "title": "Proprietate intelectuală",
+        "text": "Textele, imaginile și designul site-ului aparțin LegalConsult.md sau licențiatorilor săi. Le puteți citi și distribui pentru uz personal, dar nu le puteți copia sau republica fără acordul nostru scris."
+      },
+      {
+        "number": "07",
+        "title": "Legislația aplicabilă",
+        "text": "Aceste condiții sunt guvernate de legislația Republicii Moldova."
+      },
+      {
+        "number": "08",
+        "title": "Modificări și contact",
+        "text": "Putem actualiza aceste condiții. Data de sus arată versiunea curentă. Pentru orice întrebare, scrieți-ne la office@legalconsult.md."
+      }
+    ]
+  },
+  "privacy": {
+    "hero": {
+      "headline": "Confidențialitate",
+      "headlineSoft": "",
+      "lead": "Ce date colectăm, de ce și ce drepturi aveți. Prelucrăm datele personale conform Legii nr. 195/2024. Versiune de lucru, decembrie 2026."
+    },
+    "pill": "Juridic",
+    "heading": "Cum prelucrăm datele dvs.",
+    "note": "Întrebări? Scrieți-ne la office@legalconsult.md.",
+    "rows": [
+      {
+        "number": "01",
+        "title": "Cine suntem",
+        "text": "LegalConsult.md, Strada Bănulescu Bodoni 27, Chișinău. Ne puteți scrie la office@legalconsult.md sau ne puteți suna la +373 78 405 480."
+      },
+      {
+        "number": "02",
+        "title": "Ce date colectăm",
+        "text": "Datele pe care ni le trimiteți: nume, e-mail, telefon, firma și conținutul mesajului. Putem colecta și date tehnice de bază despre folosirea site-ului."
+      },
+      {
+        "number": "03",
+        "title": "De ce le folosim",
+        "text": "Ca să vă răspundem la întrebare, să vă spunem pasul următor și prețul și, dacă ne încredințați lucrarea, ca să o executăm."
+      },
+      {
+        "number": "04",
+        "title": "Cui le transmitem",
+        "text": "Doar celor care au nevoie de ele ca să vă răspundem, inclusiv furnizorilor care găzduiesc site-ul sau ne oferă servicii de e-mail. Nu vindem date personale."
+      },
+      {
+        "number": "05",
+        "title": "Drepturile dvs.",
+        "text": "Puteți cere acces la datele dvs., corectarea sau ștergerea lor și vă puteți opune prelucrării. Pentru aceasta, scrieți-ne."
+      },
+      {
+        "number": "06",
+        "title": "Modificări și contact",
+        "text": "Putem actualiza această politică. Data de sus arată versiunea curentă. Pentru orice întrebare, scrieți-ne la office@legalconsult.md."
+      }
+    ]
+  },
+  "notFound": {
+    "code": "404",
+    "stamp": "NU EXISTĂ",
+    "headline": "Pagina nu",
+    "headlineSoft": "a fost găsită.",
+    "lead": "Pagina pe care o căutați nu există sau a fost mutată.",
+    "buttons": [
+      {
+        "label": "Înapoi acasă",
+        "href": "/",
+        "variant": "primary"
+      },
+      {
+        "label": "Produse informative",
+        "href": "/produse"
+      }
+    ]
+  },
+  "insights": {
+    "seo": {
+      "title": "Blog | LegalConsult.md",
+      "description": "Note scurte despre întrebările pe care le primim: deschiderea firmei, taxe, angajați, acte. Informație generală, nu consultație juridică."
+    },
+    "hero": {
+      "title": "Blog",
+      "facts": [
+        {
+          "value": "3",
+          "label": "Note publicate"
+        },
+        {
+          "value": "3–4",
+          "label": "Minute de citit"
+        }
+      ],
+      "intro": "Note scurte despre întrebările pe care le primim. Informație generală, nu consultație juridică."
+    },
+    "filters": [
+      {
+        "label": "Toate",
+        "value": ""
+      },
+      {
+        "label": "Servicii",
+        "value": "Servicii"
+      },
+      {
+        "label": "Prețuri",
+        "value": "Prețuri"
+      },
+      {
+        "label": "Afaceri",
+        "value": "Afaceri"
+      }
+    ],
+    "featured": {
+      "readLabel": "Citește",
+      "avatar": {
+        "src": "/brand/lc-avatar.svg",
+        "alt": ""
+      }
+    },
+    "card": {
+      "readLabel": "Citește",
+      "arrow": "→"
+    },
+    "newsletter": {
+      "title": "Aveți o întrebare?",
+      "description": "Primul răspuns e gratuit. Scrieți-ne și aflați pasul următor.",
+      "button": "Întreabă gratuit",
+      "href": "/contact"
+    },
+    "loadMore": {
+      "label": "Mai multe",
+      "loadingLabel": "Încarcă mai multe note"
+    },
+    "empty": "Nu există încă note în această categorie."
+  },
+  "insight": {
+    "back": {
+      "label": "←  Tot blogul",
+      "href": "/blog"
+    },
+    "readSeparator": "de citit  ·",
+    "share": {
+      "label": "Distribuie",
+      "copy": {
+        "label": "Copiază linkul",
+        "copied": "Copiat",
+        "ariaLabel": "Copiază linkul acestui articol"
+      },
+      "links": []
+    },
+    "indexLabel": "În acest articol",
+    "disclaimer": "Acest articol este informație generală, nu consultație juridică. Pentru situația dvs., scrieți-ne: primul răspuns e gratuit.",
+    "related": {
+      "heading": "Citiți mai departe",
+      "card": {
+        "readLabel": "Citește",
+        "arrow": "→"
+      },
+      "more": {
+        "title": "Mai multe note",
+        "description": "Despre întrebările pe care le primim.",
+        "button": {
+          "label": "Tot blogul",
+          "href": "/blog"
+        }
+      }
+    }
+  },
+  "chrome": {
+    "navbar": {
+      "logo": "LegalConsult.md",
+      "logoHref": "/",
+      "label": "Meniu principal",
+      "links": [
+        {
+          "label": "Produse informative",
+          "href": "/produse"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        },
+        {
+          "label": "Blog",
+          "href": "/blog"
+        }
+      ]
+    },
+    "scrollMenu": {
+      "logo": "LegalConsult.md",
+      "logoLink": "/",
+      "showAfter": 120,
+      "links": [
+        {
+          "label": "Produse informative",
+          "link": "/produse"
+        },
+        {
+          "label": "Contact",
+          "link": "/contact"
+        },
+        {
+          "label": "Blog",
+          "link": "/blog"
+        }
+      ]
+    },
+    "cta": {
+      "pill": "Întrebați gratuit",
+      "heading": [
+        "Scrieți-ne",
+        "întrebarea dvs."
+      ],
+      "emailIntro": "Preferați e-mailul? Scrieți-ne direct.",
+      "emailLabel": "office@legalconsult.md  →",
+      "emailHref": "mailto:office@legalconsult.md",
+      "textureAlt": "Marmură generată: vene crem pe fond oliv",
+      "tabLabel": "Formular:",
+      "form": {
+        "action": "",
+        "name": "Nume și prenume",
+        "email": "E-mail",
+        "message": "Ideea sau întrebarea dvs.",
+        "consent": "Trimițând formularul, confirm că am citit și accept Politica de confidențialitate.",
+        "submit": "Trimite",
+        "sending": "Se trimite…",
+        "success": "Trimis",
+        "error": "Încercați din nou"
+      }
+    },
+    "footer": {
+      "logo": "LegalConsult.md",
+      "logoHref": "/",
+      "about": "Consultanță juridică online pentru afaceri în Moldova. Primul răspuns gratuit are caracter informativ și nu este consultație juridică.",
+      "navTitle": "Navigare",
+      "navLabel": "Subsol",
+      "nav": [
+        {
+          "label": "Acasă",
+          "href": "/"
+        },
+        {
+          "label": "Produse informative",
+          "href": "/produse"
+        },
+        {
+          "label": "Blog",
+          "href": "/blog"
+        },
+        {
+          "label": "Despre noi",
+          "href": "/despre"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        }
+      ],
+      "officesTitle": "Recepție",
+      "offices": [
+        {
+          "city": "Chișinău",
+          "phone": "+373 78 405 480"
+        }
+      ],
+      "email": "office@legalconsult.md",
+      "emailHref": "mailto:office@legalconsult.md",
+      "socials": [],
+      "copyright": "© 2026 LegalConsult.md. Prelucrăm datele personale conform Legii nr. 195/2024.",
+      "legal": [
+        {
+          "label": "Termeni",
+          "href": "/termeni"
+        },
+        {
+          "label": "Confidențialitate",
+          "href": "/confidentialitate"
+        }
+      ]
+    }
+  },
+  "home": {
+    "hero": {
+      "headline": "Aplicăm cunoștințele străvechi ale legilor și finanțelor prin metodologii moderne",
+      "subheadline": "LegalConsult.md, fondat acum circa 12 ani. Am parcurs o multitudine de căutări pentru a vă oferi o nouă perspectivă. O nouă viziune.",
+      "button": {
+        "label": "Întreabă gratuit",
+        "href": "/contact"
+      },
+      "kicker": "Ce înseamnă cu adevărat o consultare juridică"
+    },
+    "stage": {
+      "image": "/assets/foto/orheiul-vechi.webp",
+      "imageAlt": "Mănăstirea de la Orheiul Vechi, deasupra văii Răutului",
+      "files": [
+        {
+          "label": "Primul răspuns",
+          "title": "Pasul următor, actele necesare și prețul",
+          "signature": "Gratuit",
+          "signer": "Fără obligații",
+          "date": "Informativ"
+        },
+        {
+          "label": "Confirmare scrisă",
+          "title": "Ce facem, în cât timp și la ce preț",
+          "signature": "În scris",
+          "signer": "Preț fix",
+          "date": "Înainte să începem"
+        }
+      ]
+    },
+    "practice": {
+      "heading": [
+        "Integritate",
+        "și transparență"
+      ],
+      "folder": {
+        "tabs": [
+          {
+            "label": "Produse informative",
+            "cover": "/assets/foto/cascada.webp",
+            "coverAlt": "Scara Cascadelor din Chișinău, cu apă și flori",
+            "caption": "Pentru companii și persoane fizice. Prețul vi-l confirmăm în scris înainte să începem.",
+            "services": [
+              {
+                "name": "Primul răspuns",
+                "price": "Gratuit",
+                "description": "Un răspuns clar, pasul următor și prețul, dacă e nevoie de lucru."
+              },
+              {
+                "name": "Consultație scrisă",
+                "price": "3 000 MDL",
+                "description": "Analizăm situația dvs. și vă spunem în scris ce să faceți și în ce ordine."
+              },
+              {
+                "name": "Analiza ideii de afaceri",
+                "price": "7 500 MDL",
+                "description": "Forma juridică, taxele, actele și primii pași pentru ideea dvs."
+              },
+              {
+                "name": "Înregistrarea firmei",
+                "price": "22 000 MDL",
+                "description": "Pregătim actele și ne ocupăm de înregistrare pentru dvs."
+              }
+            ],
+            "button": {
+              "label": "Vezi produsele informative",
+              "href": "/produse"
+            }
+          },
+          {
+            "label": "Cu ce vă putem ajuta",
+            "cover": "/assets/vector/ajutor.svg",
+            "coverAlt": "Bufnița LegalConsult.md, simbolul înțelepciunii, pe un medalion oliv",
+            "caption": "Orice întrebare despre afacerea dvs. în Moldova. Scrieți cu cuvintele dvs., fără termeni juridici.",
+            "services": [
+              {
+                "name": "Deschiderea firmei",
+                "description": "„Deschid un SRL.” Forma juridică, actele, înregistrarea."
+              },
+              {
+                "name": "Taxe",
+                "description": "„Ce taxe plătesc?” Ce se plătește și când."
+              },
+              {
+                "name": "Angajați",
+                "description": "„Angajez primul om.” Pașii și actele necesare."
+              },
+              {
+                "name": "Acte",
+                "description": "Ce documente vă trebuie și în ce ordine."
+              }
+            ],
+            "button": {
+              "label": "Întreabă gratuit",
+              "href": "/contact"
+            }
+          }
+        ]
+      }
+    },
+    "approach": {
+      "heading": [
+        "Trei pași,",
+        "primii doi gratuiți"
+      ],
+      "steps": [
+        {
+          "tab": "1. Gratuit",
+          "title": "Scrieți",
+          "text": "Ideea sau întrebarea, cu cuvintele dvs. Nu aveți nevoie de termeni juridici."
+        },
+        {
+          "tab": "2. Gratuit",
+          "title": "Aflați pasul următor",
+          "text": "Vă sunăm sau vă scriem: ce urmează, ce acte trebuie și cât ar costa."
+        },
+        {
+          "tab": "3. Preț fix",
+          "title": "Un consultant preia",
+          "text": "Dacă ne încredințați lucrarea, confirmăm în scris ce facem, în cât timp și la ce preț.",
+          "seal": true
+        }
+      ],
+      "mark": "/assets/tondo/pilos.webp"
+    },
+    "insights": {
+      "heading": [
+        "Note scurte,",
+        "utile"
+      ],
+      "readLabel": "Citește",
+      "arrow": "→",
+      "mark": "/assets/tondo/minotaur.webp"
+    },
+    "faq": {
+      "title": "Întrebări frecvente",
+      "items": [
+        {
+          "question": "Primul răspuns chiar e gratuit?",
+          "answer": "Da. Nu plătiți nimic și nu vă obligați la nimic. Vă spunem doar dacă e nevoie de un serviciu plătit și cât costă."
+        },
+        {
+          "question": "Cu ce întrebări mă pot adresa?",
+          "answer": "Cu orice întrebare despre afacerea dvs. în Moldova: deschiderea firmei, taxe, angajați, acte."
+        },
+        {
+          "question": "Când plătesc?",
+          "answer": "Doar dacă ne cereți să lucrăm pentru dvs. Prețul e fix și vi-l confirmăm în scris înainte să începem."
+        },
+        {
+          "question": "Răspunsul gratuit e o consultație juridică?",
+          "answer": "Nu. E o primă orientare, cu caracter informativ. Consultația și celelalte lucrări plătite încep după confirmarea scrisă."
+        }
+      ],
+      "mark": "/assets/tondo/bufnita.webp"
+    }
+  },
+  "produse": {
+    "hero": {
+      "pill": "Produse informative",
+      "titleStart": "Prețuri fixe,",
+      "titleEnd": "aflate înainte.",
+      "lead": "Primul răspuns e gratuit. Dacă e nevoie de lucru, vă spunem prețul înainte și vi-l confirmăm în scris."
+    },
+    "image": {
+      "src": "/assets/foto/cascada.webp",
+      "alt": "Scara Cascadelor din Chișinău, cu apă și flori",
+      "width": 1500,
+      "height": 1000
+    },
+    "facts": [
+      {
+        "label": "Primul răspuns",
+        "value": "Gratuit"
+      },
+      {
+        "label": "Prețul",
+        "value": "Fix, în scris"
+      },
+      {
+        "label": "Pentru",
+        "value": "Companii și persoane fizice"
+      },
+      {
+        "label": "Limbi",
+        "value": "Română, rusă"
+      }
+    ],
+    "services": {
+      "pill": "Servicii",
+      "title": "Patru moduri în care vă putem ajuta",
+      "items": [
+        {
+          "title": "Primul răspuns",
+          "price": "Gratuit",
+          "text": "Un răspuns clar la întrebarea dvs., pasul următor și prețul, dacă e nevoie de lucru."
+        },
+        {
+          "title": "Consultație scrisă",
+          "price": "3 000 MDL",
+          "text": "Analizăm situația dvs. și vă spunem în scris ce să faceți și în ce ordine."
+        },
+        {
+          "title": "Analiza ideii de afaceri",
+          "price": "7 500 MDL",
+          "text": "Forma juridică, taxele, actele și primii pași pentru ideea dvs."
+        },
+        {
+          "title": "Înregistrarea firmei",
+          "price": "22 000 MDL",
+          "text": "Pregătim actele și ne ocupăm de înregistrare pentru dvs."
+        }
+      ]
+    },
+    "pricing": {
+      "fee": {
+        "tab": "Cum stabilim prețul",
+        "title": "Preț fix, confirmat în scris",
+        "text": "Înainte să începem, vă confirmăm în scris ce facem, în cât timp și la ce preț. Plătiți doar dacă ne cereți să lucrăm pentru dvs."
+      },
+      "timeline": {
+        "tab": "Cum lucrăm",
+        "phases": [
+          {
+            "name": "Scrieți",
+            "duration": "Gratuit",
+            "offset": 0,
+            "width": 26,
+            "tone": "light"
+          },
+          {
+            "name": "Pasul următor",
+            "duration": "Gratuit",
+            "offset": 26,
+            "width": 30,
+            "tone": "light"
+          },
+          {
+            "name": "Lucrarea",
+            "duration": "Preț fix",
+            "offset": 56,
+            "width": 44,
+            "tone": "dark"
+          }
+        ]
+      }
+    },
+    "faq": {
+      "pill": "Pe scurt",
+      "title": "Întrebări frecvente",
+      "items": [
+        {
+          "question": "Primul răspuns chiar e gratuit?",
+          "answer": "Da. Nu plătiți nimic și nu vă obligați la nimic. Vă spunem doar dacă e nevoie de un serviciu plătit și cât costă."
+        },
+        {
+          "question": "Cu ce întrebări mă pot adresa?",
+          "answer": "Cu orice întrebare despre afacerea dvs. în Moldova: deschiderea firmei, taxe, angajați, acte."
+        },
+        {
+          "question": "Când plătesc?",
+          "answer": "Doar dacă ne cereți să lucrăm pentru dvs. Prețul e fix și vi-l confirmăm în scris înainte să începem."
+        },
+        {
+          "question": "Răspunsul gratuit e o consultație juridică?",
+          "answer": "Nu. E o primă orientare, cu caracter informativ. Consultația și celelalte lucrări plătite încep după confirmarea scrisă."
+        }
+      ]
+    }
+  }
+}

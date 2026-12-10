@@ -1,0 +1,69 @@
+---
+/**
+ * 404 "Message": the big "404" (Manrope 500, 280/300px, 200/216 Tablet, 120/132 Phone)
+ * with the rotated "NOT ON FILE" stamp (2px skin border, -11.58deg) on its lower right,
+ * a centred two-colour H1, the soft lead and two Buttons (Primary + Outline).
+ * The Framer page has no appear effects.
+ */
+import Button from '../../ui/Button.astro';
+interface Props {
+  code: string;
+  stamp: string;
+  headline: string;
+  headlineSoft: string;
+  lead: string;
+  buttons: { label: string; href: string; variant: string }[];
+}
+const { code, stamp, headline, headlineSoft, lead, buttons } = Astro.props;
+---
+<section class="nfm">
+  <div class="nfm-code">
+    <p class="nfm-num">{code}</p>
+    <div class="nfm-stamp"><p class="nfm-stamp-text">{stamp}</p></div>
+  </div>
+  <div class="nfm-title">
+    <h1 class="nfm-h1 t-heading-h1">{headline}<br /><span class="nfm-soft">{headlineSoft}</span></h1>
+  </div>
+  <p class="nfm-lead t-body-l">{lead}</p>
+  <div class="nfm-buttons">
+    {buttons.map((b) => <Button label={b.label} href={b.href} variant={b.variant === 'outline' ? 'outline' : 'primary'} />)}
+  </div>
+</section>
+<style>
+  .nfm { display: flex; flex-direction: column; align-items: center; gap: 36px; width: 100%; max-width: 1320px; padding: 40px 20px 80px; }
+  .nfm-code { position: relative; display: flex; align-items: center; justify-content: center; }
+  .nfm-num {
+    font-family: var(--display); font-weight: 400; font-style: normal;
+    font-size: 280px; letter-spacing: -11.2px; line-height: 300px; white-space: pre;
+    font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; color: var(--brown);
+  }
+  .nfm-stamp {
+    position: absolute; right: -87px; bottom: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center; padding: 12px 22px;
+    border-radius: 10px; background: var(--bg); transform: rotate(-11.58deg);
+  }
+  .nfm-stamp::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--skin); pointer-events: none; }
+  .nfm-stamp-text {
+    font-family: var(--display); font-weight: 400; font-style: normal;
+    font-size: 28px; letter-spacing: 2.24px; line-height: 1.2em; white-space: pre;
+    font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; color: var(--skin);
+  }
+  .nfm-title { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .nfm-h1 { width: 100%; text-align: center; color: var(--brown); }
+  .nfm-soft { color: var(--orange-ink); }
+  .nfm-lead { width: 420px; max-width: 100%; text-align: center; color: var(--soft); }
+  .nfm-buttons { display: flex; align-items: flex-start; justify-content: center; gap: 12px; max-width: 100%; }
+  @media (max-width: 1439.98px) {
+    .nfm { gap: 32px; padding: 32px 20px 64px; }
+    .nfm-num { font-size: 200px; letter-spacing: -8px; line-height: 216px; }
+    .nfm-stamp { right: -60px; bottom: -14px; }
+    .nfm-stamp-text { font-size: 22px; letter-spacing: 1.76px; }
+  }
+  @media (max-width: 809.98px) {
+    .nfm { gap: 28px; padding: 24px 20px 56px; }
+    .nfm-num { font-size: 120px; letter-spacing: -4.8px; line-height: 132px; }
+    .nfm-stamp { right: -20px; bottom: -16px; padding: 8px 14px; }
+    .nfm-stamp-text { font-size: 16px; letter-spacing: 1.28px; }
+    .nfm-buttons { flex-direction: column; align-items: center; width: 100%; }
+  }
+</style>

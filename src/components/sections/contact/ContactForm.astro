@@ -1,0 +1,146 @@
+---
+/**
+ * Contact "Folder / Contact form": a 178px tab ("Fill the form:") over the card body
+ * holding Framer's form: name + email (required), company + phone (optional), the topic
+ * radio chips (M&A checked), the message textarea (required), the consent checkbox
+ * (required), the note and the Submit Button. Browser validation; behaviour in
+ * scripts/fx/form.js (data-fx="form"; data-action empty = submits nowhere and runs the
+ * Framer Success state). Without JavaScript a never-valid guard field blocks the submit.
+ * Framer input look: underline inputs get a 1px brown frame while focused, the textarea a
+ * 12px-radius frame; chips fill with the muted colour when checked (blue focus ring), the
+ * checkbox fills brown. No transitions (Framer sets none).
+ */
+import SubmitButton from '../../ui/SubmitButton.astro';
+interface Field { name: string; placeholder: string; type: string; required: boolean; autocomplete?: string }
+interface Props {
+  tab: string;
+  action?: string;
+  fields: { name: Field; email: Field; company: Field; phone: Field };
+  topic: { label: string; name: string; options: string[]; checked: string };
+  message: { label: string; name: string; placeholder: string; required: boolean };
+  consent: { name: string; label: string; required: boolean };
+  note: string;
+  submit: { label: string; sending: string; success: string; error: string };
+  noscript: string;
+}
+const { tab, action = '', fields, topic, message, consent, note, submit, noscript } = Astro.props;
+const pairs = [[fields.name, fields.email], [fields.company, fields.phone]];
+---
+<div class="cfm">
+  <div class="cfm-tab">
+    <svg class="cfm-tab-shape" viewBox="0 0 178 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C0 5.333 5.333 0 16 0H150C162 0 164 34 178 34H0Z" fill="var(--card)" /></svg>
+    <p class="cfm-tab-label t-body-s">{tab}</p>
+  </div>
+  <div class="cfm-body">
+    <form class="cfm-form" method="post" data-fx="form" data-action={action}>
+      {pairs.map((pair) => (
+        <div class="cfm-pair">
+          {pair.map((f) => (
+            <div class="cfm-input">
+              <input class="cfm-field" type={f.type} name={f.name} placeholder={f.placeholder} aria-label={f.placeholder} required={f.required} autocomplete={f.autocomplete} />
+            </div>
+          ))}
+        </div>
+      ))}
+      <div class="cfm-topic">
+        <p class="cfm-topic-label t-label">{topic.label}</p>
+        <div class="cfm-chips" role="radiogroup" aria-label={topic.label}>
+          {topic.options.map((o) => (
+            <label class="cfm-chip">
+              <input class="cfm-radio" type="radio" name={topic.name} value={o} checked={o === topic.checked} />
+              <span class="cfm-chip-label t-body-s">{o}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+      <div class="cfm-message">
+        <label class="cfm-message-label t-body-m" for="cfm-message">{message.label}</label>
+        <div class="cfm-area">
+          <textarea class="cfm-textarea" id="cfm-message" name={message.name} placeholder={message.placeholder} required={message.required} />
+        </div>
+      </div>
+      <div class="cfm-send-row">
+        <div class="cfm-consent-col">
+          <label class="cfm-consent">
+            <input class="cfm-check" type="checkbox" name={consent.name} required={consent.required} />
+            <span class="cfm-consent-text t-body-s">{consent.label}</span>
+          </label>
+          <p class="cfm-note t-body-s">{note}</p>
+        </div>
+        <SubmitButton label={submit.label} sending={submit.sending} success={submit.success} error={submit.error} />
+      </div>
+      <input class="cfm-guard" name="form-noscript" required pattern="(?!)" tabindex="-1" aria-label={noscript} title={noscript} />
+    </form>
+  </div>
+</div>
+<style>
+  .cfm { display: flex; flex-direction: column; align-items: flex-start; flex: 1 0 0; min-width: 0; }
+  .cfm-tab { position: relative; display: flex; align-items: center; width: 178px; height: 34px; flex: none; padding: 0 0 0 40px; }
+  .cfm-tab-shape { position: absolute; inset: 0; width: 178px; height: 34px; }
+  .cfm-tab-label { position: relative; white-space: pre; color: var(--brown); }
+  .cfm-body { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 62px 40px 50px; border-radius: 0 16px 16px 16px; background: var(--card); }
+  .cfm-form { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; width: 100%; margin: 0; }
+  .cfm-pair { display: flex; align-items: flex-start; gap: 40px; width: 100%; }
+
+  /* Underline text inputs (Framer FormPlainTextInput) */
+  .cfm-input { position: relative; display: flex; align-items: center; flex: 1 0 0; width: 1px; height: 55px; padding: 0 0 14px; overflow: hidden; }
+  .cfm-input::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 -1px 0 var(--line); pointer-events: none; }
+  .cfm-input:focus-within::after { box-shadow: inset 0 0 0 1px var(--brown); }
+  .cfm-field, .cfm-textarea {
+    margin: 0; border: 0; border-radius: 0; background: transparent; outline: none;
+    font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 400; font-style: normal;
+    letter-spacing: 0em; line-height: 140%; color: var(--brown);
+    -webkit-appearance: none; appearance: none;
+  }
+  .cfm-field { flex: 1; width: auto; min-width: 0; height: 100%; padding: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+  .cfm-field::placeholder, .cfm-textarea::placeholder { color: var(--soft); opacity: 1; }
+
+  /* Topic chips (FormBooleanInput radios behind the label) */
+  .cfm-topic { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
+  .cfm-topic-label { color: var(--soft); }
+  .cfm-chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; width: 100%; }
+  .cfm-chip { position: relative; display: flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 99px; cursor: pointer; }
+  .cfm-radio {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 99px; cursor: pointer;
+    -webkit-appearance: none; appearance: none; background: transparent; box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .cfm-radio:checked { background-color: var(--on-brown-muted); }
+  .cfm-radio:focus { box-shadow: inset 0 0 0 1px #09f; }
+  .cfm-radio:focus-visible { outline: none; }
+  .cfm-chip-label { position: relative; pointer-events: none; white-space: pre; color: var(--brown); }
+
+  /* Message textarea */
+  .cfm-message { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; width: 100%; }
+  .cfm-message-label { color: var(--soft); }
+  .cfm-area { position: relative; display: flex; align-items: center; width: 100%; height: 170px; border-radius: 12px; overflow: hidden; }
+  .cfm-area::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
+  .cfm-area:focus-within::after { box-shadow: inset 0 0 0 1px var(--brown); }
+  .cfm-textarea { display: flex; width: 100%; height: 100%; padding: 20px; resize: none; white-space: break-spaces; overflow: hidden auto; }
+
+  /* Consent + send */
+  .cfm-send-row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .cfm-consent-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex: 1 0 0; min-width: 0; }
+  .cfm-consent { display: flex; align-items: center; gap: 12px; width: 100%; cursor: pointer; }
+  .cfm-check {
+    position: relative; width: 18px; height: 18px; flex: none; margin: 0; border-radius: 4px; cursor: pointer;
+    -webkit-appearance: none; appearance: none; background: transparent; box-shadow: inset 0 0 0 1px var(--brown);
+  }
+  .cfm-check:checked { background-color: var(--brown); }
+  .cfm-check:focus-visible { outline: none; }
+  .cfm-consent-text { flex: 1 0 0; min-width: 0; color: var(--brown); }
+  .cfm-note { width: 100%; color: var(--soft); }
+  .cfm-guard { position: absolute; width: 1px; height: 1px; opacity: 0; transform: scale(0); pointer-events: none; }
+
+  @media (max-width: 809.98px) {
+    .cfm { flex: none; width: 100%; }
+    .cfm-body { padding: 48px 20px 32px; }
+    .cfm-form { gap: 32px; }
+    .cfm-pair { flex-direction: column; gap: 28px; }
+    .cfm-input { flex: none; width: 100%; }
+    .cfm-send-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 24px; }
+    .cfm-consent-col { flex: none; width: 100%; }
+  }
+  @media (min-width: 810px) and (max-width: 1439.98px) {
+    .cfm { flex: none; width: 100%; }
+  }
+</style>

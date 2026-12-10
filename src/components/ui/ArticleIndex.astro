@@ -1,0 +1,53 @@
+---
+/**
+ * Framer "Article Index" (cwfVwN7M2): "In this article" list of up to five section links.
+ * Variants Section 1..5 mark one item current (dot GQUIOM10H, brown title; the rest dot line, soft title).
+ * scripts/fx/article-index.js switches the current item as the matching section scrolls past
+ * (scrollVariantEffect onScrollTarget, threshold 0.5, replay) and smooth-scrolls on click.
+ * Variant transition: spring 0.4s, bounce 0.2 (sampled into the linear() curve below).
+ */
+interface Props {
+  label: string;
+  items: { title: string; href: string }[];
+  class?: string;
+}
+const { label, items, class: cls } = Astro.props;
+---
+<nav class:list={['ai', cls]} data-fx="article-index" aria-label={label}>
+  <p class="ai-label t-label">{label}</p>
+  {items.map((it, i) => (
+    <a class="ai-item" href={it.href} aria-current={i === 0 ? 'true' : undefined}>
+      <span class="ai-dot" aria-hidden="true"></span>
+      <span class="ai-title t-body-s">{it.title}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .ai {
+    --ai-spring: 0.4s linear(0, 0.0574, 0.1873, 0.3435, 0.4978, 0.635, 0.7484, 0.8369, 0.9025, 0.9487, 0.9795, 0.9985, 1.0091, 1.0139, 1.0152, 1.0142, 1.0123, 1.0099, 1.0076, 1.0055, 1.0038, 1.0024, 1.0015, 1.0008, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    background: #ffffff;
+  }
+  .ai-label { color: var(--soft); white-space: nowrap; }
+  .ai-item { display: flex; align-items: flex-start; gap: 14px; width: 100%; }
+  .ai-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 99px;
+    background: var(--line);
+    transition: background-color var(--ai-spring);
+  }
+  .ai-title { display: block; flex: 1 0 0; min-width: 0; color: var(--soft); transition: color var(--ai-spring); }
+  .ai-item[aria-current='true'] .ai-dot { background: var(--on-brown-muted); }
+  .ai-item[aria-current='true'] .ai-title { color: var(--brown); }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-dot, .ai-title { transition: none; }
+  }
+</style>

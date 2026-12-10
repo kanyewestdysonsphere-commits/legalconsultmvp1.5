@@ -1,0 +1,82 @@
+---
+/** Home "Insights" (ref/tree/home.txt IyGTdJ5r9, #insights): heading and the first three Article Cards. */
+import Pill from '../../ui/Pill.astro';
+import SectionMark from '../../ui/SectionMark.astro';
+import ArticleCard from '../../ui/ArticleCard.astro';
+interface Item {
+  href: string;
+  category: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  cover: string;
+  coverAlt?: string;
+}
+interface Props {
+  pill?: string;
+  /** Vase medallion above the heading (SectionMark). */
+  mark?: string;
+  heading: string[];
+  readLabel: string;
+  arrow: string;
+  items: Item[];
+}
+const { pill, mark, heading, readLabel, arrow, items } = Astro.props;
+---
+<section class="hi" id="insights">
+  {pill && <Pill label={pill} data-fx="appear" style="--ap-y:20px;--ap-dur:0.7s" />}
+  {mark && <SectionMark src={mark} />}
+  <div class="hi-heading" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s;--ap-delay:0.08s">
+    <h2 class="hi-h2 t-heading-h2">{heading[0]}</h2>
+    <h2 class="hi-h2 hi-soft t-heading-h2">{heading[1]}</h2>
+  </div>
+  <div class="hi-grid">
+    {items.map((it) => (
+      <a class="hi-item" href={it.href} data-fx="appear" style="--ap-y:48px;--ap-dur:0.9s">
+        <ArticleCard
+          category={it.category}
+          readTime={it.readTime}
+          title={it.title}
+          excerpt={it.excerpt}
+          cover={it.cover}
+          coverAlt={it.coverAlt}
+          readLabel={readLabel}
+          arrow={arrow}
+        />
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .hi {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 120px 40px;
+  }
+  .hi-heading { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .hi-h2 { flex: none; white-space: nowrap; color: var(--brown); }
+  .hi-soft { color: var(--orange-ink); }
+  .hi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(50px, 1fr));
+    grid-auto-rows: min-content;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+  .hi-item { display: flex; flex-direction: column; align-self: start; width: 100%; height: 524px; color: inherit; text-decoration: none; }
+  @media (max-width: 1439.98px) {
+    .hi { padding: 96px 40px; }
+    .hi-grid { grid-template-columns: repeat(2, minmax(50px, 1fr)); }
+  }
+  @media (max-width: 809.98px) {
+    .hi { gap: 48px; padding: 72px 16px; }
+    .hi-heading { flex-direction: column; gap: 0; width: 100%; }
+    .hi-grid { display: flex; flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+/**
+ * Framer "Submit Button" (ref/comp/Submit Button.txt): the Button look as a
+ * <button type="submit">, with the form variants driven by data-state
+ * (set by the form fx module): default | loading | success | error.
+ * - default: brown fill and border, on-brown "Send" + "→". Hover: the fill
+ *   shrinks to the 48px arrow box, the label turns brown.
+ * - loading: opacity 0.7, cursor progress, "Sending…" + "…".
+ * - success: skin fill and border, brown "Sent" + "✓".
+ * - error:   error fill and border, "Try again" + "↻".
+ * Every change tweens 0.6s, ease [0.21, 0.61, 0.35, 1].
+ */
+interface Props {
+  label?: string;
+  sending?: string;
+  success?: string;
+  error?: string;
+  class?: string;
+}
+const { label = 'Trimite', sending = 'Se trimite…', success = 'Trimis', error = 'Încercați din nou', class: cls } = Astro.props;
+---
+<button class:list={['sbtn', cls]} type="submit" data-state="default">
+  <span class="sbtn-fill" />
+  <span class="sbtn-content">
+    <span class="sbtn-label t-button">
+      <span class="sbtn-s sbtn-s-default">{label}</span>
+      <span class="sbtn-s sbtn-s-loading">{sending}</span>
+      <span class="sbtn-s sbtn-s-success">{success}</span>
+      <span class="sbtn-s sbtn-s-error">{error}</span>
+    </span>
+    <span class="sbtn-arrow t-button" aria-hidden="true">
+      <span class="sbtn-s sbtn-s-default">→</span>
+      <span class="sbtn-s sbtn-s-loading">…</span>
+      <span class="sbtn-s sbtn-s-success">✓</span>
+      <span class="sbtn-s sbtn-s-error">↻</span>
+    </span>
+  </span>
+</button>
+<style>
+  .sbtn {
+    --sbtn-ease: 0.6s cubic-bezier(0.21, 0.61, 0.35, 1);
+    --sbtn-ink: var(--ink);
+    --sbtn-fill: var(--orange);
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    overflow: clip;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity var(--sbtn-ease);
+  }
+  .sbtn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--sbtn-fill);
+    pointer-events: none;
+    transition: box-shadow var(--sbtn-ease);
+  }
+  .sbtn-fill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 99px;
+    background-color: var(--sbtn-fill);
+    transition: width var(--sbtn-ease), background-color var(--sbtn-ease);
+  }
+  .sbtn-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 48px;
+    padding: 0 0 0 26px;
+  }
+  .sbtn-label { white-space: nowrap; color: var(--sbtn-ink); transition: color var(--sbtn-ease); }
+  .sbtn-arrow {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--sbtn-ink);
+    transition: color var(--sbtn-ease);
+  }
+  .sbtn-s { display: none; }
+  .sbtn[data-state="default"] .sbtn-s-default,
+  .sbtn[data-state="loading"] .sbtn-s-loading,
+  .sbtn[data-state="success"] .sbtn-s-success,
+  .sbtn[data-state="error"] .sbtn-s-error { display: inline; }
+  .sbtn[data-state="loading"] { opacity: 0.7; cursor: progress; }
+  .sbtn[data-state="success"] { --sbtn-fill: var(--skin); --sbtn-ink: var(--brown); }
+  .sbtn[data-state="success"] .sbtn-arrow { color: var(--brown); }
+  .sbtn[data-state="error"] { --sbtn-fill: var(--error); }
+  @media (hover: hover) {
+    .sbtn[data-state="default"]:hover .sbtn-fill { width: 48px; }
+    .sbtn[data-state="default"]:hover .sbtn-label { color: var(--orange-ink); }
+  }
+</style>

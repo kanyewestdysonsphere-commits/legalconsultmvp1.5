@@ -1,0 +1,21 @@
+---
+/**
+ * Round vase medallion (tondo) above a section heading, after the Swiss III concept's section marks:
+ * Odysseus in his pilos (the journey: how we work), the Minotaur (the labyrinth: notes that show the way),
+ * Athena's owl (wisdom: questions answered). Decorative; the heading carries the meaning.
+ */
+interface Props { src: string; size?: number }
+const { src, size = 88 } = Astro.props;
+---
+<img class="sm" src={src} alt="" aria-hidden="true" width={size} height={size} loading="lazy" decoding="async" data-fx="appear" style={`--ap-y:16px;--ap-dur:0.8s;--sm-size:${size}px`} />
+<style>
+  .sm {
+    display: block;
+    flex: none;
+    width: var(--sm-size);
+    height: var(--sm-size);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--rule), 0 0 0 6px var(--paper), 0 0 0 7px var(--rule);
+  }
+  @media (max-width: 809.98px) { .sm { width: 72px; height: 72px; } }
+</style>

@@ -1,0 +1,48 @@
+@import './fonts.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--brown); font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/*
+ * Framer appear effects (every `appearEffect` in ref/tree), mounted by scripts/fx/appear.js.
+ *   data-fx="appear"            onInView, threshold 0.2, plays once
+ *   data-fx="appear" data-appear="mount"   onMount
+ * Pose per element through custom properties (defaults = no offset):
+ *   --ap-x, --ap-y (px), --ap-r (deg), --ap-dur (s), --ap-delay (s)
+ * Every Fidus appear effect starts at opacity 0 and uses tween ease [0.23, 1, 0.32, 1].
+ * Framer server-renders these in the hidden pose; without JavaScript they show after 2.5s.
+ */
+[data-fx~="appear"] {
+  opacity: 0;
+  transform: translate(var(--ap-x, 0px), var(--ap-y, 0px)) rotate(var(--ap-r, 0deg));
+  animation: fx-nojs-show 0.01s linear 2.5s forwards;
+}
+[data-fx~="appear"].is-in {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: opacity var(--ap-dur, 0.8s) cubic-bezier(0.23, 1, 0.32, 1) var(--ap-delay, 0s), transform var(--ap-dur, 0.8s) cubic-bezier(0.23, 1, 0.32, 1) var(--ap-delay, 0s);
+}
+/* Framer text effect (Home h1): words rise 40px out of a 6px blur, mounted by scripts/fx/text-reveal.js. */
+.tr-word { display: inline-block; white-space: pre; }
+[data-fx~="text-reveal"]:not(.is-ready) { opacity: 0; animation: fx-nojs-show 0.01s linear 2.5s forwards; }
+@keyframes fx-nojs-show { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-fx~="appear"], [data-fx~="text-reveal"] { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+}
+
+/* Typed labels on folder tabs, after the typewriter lettering of the first design. */
+body .pf-tab-label, body .ha-label, body .hs-label, body .ac-meta, body .cfm-tab-label,
+body .ofg-tab-label, body .ift-tab-label, body .ctc-tab-label {
+  font-family: var(--typed);
+  font-size: 13.5px;
+  letter-spacing: -0.045em;
+  word-spacing: -0.12em;
+}
