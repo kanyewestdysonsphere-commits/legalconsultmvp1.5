@@ -1,0 +1,49 @@
+---
+/**
+ * FAQ section: label column and three FAQ items, the first open.
+ * Appear: Pill y20 0.7s; H3 y32 0.9s +0.08s.
+ */
+import Pill from '../../ui/Pill.astro';
+import FaqItem from '../../ui/FaqItem.astro';
+import SectionMark from '../../ui/SectionMark.astro';
+interface Props {
+  pill?: string;
+  /** Vase medallion above the heading (SectionMark). */
+  mark?: string;
+  title: string;
+  items: { question: string; answer: string }[];
+}
+const { pill, mark, title, items } = Astro.props;
+---
+<section class="pfq-section">
+  <div class="pfq-label">
+    {pill && <Pill label={pill} border="skin" data-fx="appear" style="--ap-y:20px;--ap-dur:0.7s;--ap-delay:0s" />}
+    {mark && <SectionMark src={mark} />}
+    <h3 class="pfq-heading t-heading-h3" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s;--ap-delay:0.08s">{title}</h3>
+  </div>
+  <div class="pfq-items">
+    {items.map((f, i) => <FaqItem question={f.question} answer={f.answer} open={i === 0} />)}
+  </div>
+</section>
+<style>
+  .pfq-section {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 0 20px 120px;
+  }
+  .pfq-label { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 420px; flex: none; }
+  .pfq-heading { width: 100%; color: var(--brown); }
+  .pfq-items { display: flex; flex-direction: column; align-items: flex-start; flex: 1 0 0; min-width: 0; }
+  @media (max-width: 1439.98px) {
+    .pfq-section { flex-direction: column; gap: 48px; padding: 0 20px 96px; }
+    .pfq-label { width: 100%; }
+    .pfq-items { flex: none; width: 100%; }
+  }
+  @media (max-width: 809.98px) {
+    .pfq-section { gap: 40px; padding: 0 20px 72px; }
+  }
+</style>

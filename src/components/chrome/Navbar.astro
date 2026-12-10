@@ -1,0 +1,150 @@
+---
+/**
+ * Navbar, in flow at the top of every page
+ * (maxWidth 1320, width 1fr).
+ * - Desktop variant (also Tablet): 40px 20px padding, logo left (24/48,
+ *   500, -0.008em), links stacked on the right (Label style, gap 4, right aligned).
+ *   201px tall.
+ * - Phone variant (<810): 72px bar, 0 16px padding, 24x24 menu icon (two 20x2
+ *   bars at top 6 and 16). Tapping the bar opens "Phone Open": the bars meet at
+ *   top 11 and turn +-45deg, and the links panel (card fill, 1px line border,
+ *   shadow 0 24px 48px rgba(43,32,32,0.18), 24px 16px 32px padding, gap 16)
+ *   shows below the bar at full width. Variant change: spring 0.4s, bounce 0.2.
+ * Links use the "Nav link" style: brown, soft on hover and on the current page,
+ * 0.2s ease [0.44, 0, 0.56, 1]. Behaviour: scripts/fx/navbar.js.
+ */
+interface Link { label: string; href: string }
+interface Props {
+  logo: string;
+  logoHref: string;
+  label: string;
+  links: Link[];
+  /** Current path, for the "current" link colour. */
+  current?: string;
+}
+const { logo, logoHref, label, links, current = '' } = Astro.props;
+const isCurrent = (href: string) => !href.includes('#') && href === current;
+---
+<div class="nb">
+  <nav class="nb-nav" aria-label={label} data-fx="navbar" data-open="false">
+    <div class="nb-bar">
+      <p class="nb-logo"><a class="nb-logo-link" href={logoHref}><img class="lc-mark" src="/brand/lc-icon.svg" alt="" width="160" height="202" /><span>{logo}</span></a></p>
+      <button class="nb-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="nb-links">
+        <span class="nb-line nb-line-top" />
+        <span class="nb-line nb-line-bottom" />
+      </button>
+    </div>
+    <div class="nb-links" id="nb-links">
+      {links.map((l) => (
+        <p class="nb-item t-label">
+          <a class:list={['nb-link', isCurrent(l.href) && 'is-current']} href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+        </p>
+      ))}
+    </div>
+  </nav>
+</div>
+<style>
+  .lc-mark { display: inline-block; width: auto; height: 1.4em; margin-right: 0.45em; vertical-align: -0.34em; }
+  .nb {
+    --nb-spring: 0.4s linear(0, 0.057, 0.187, 0.344, 0.498, 0.635, 0.748, 0.837, 0.903, 0.949, 0.979, 0.998, 1.009, 1.014, 1.015, 1.014, 1.012, 1.01, 1.008, 1.005, 1.004, 1.002, 1.001, 1.001, 1);
+    position: relative;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .nb-nav {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 40px 20px;
+    overflow: clip;
+    background-color: var(--bg);
+  }
+  .nb-bar { display: flex; align-items: center; justify-content: space-between; }
+  .nb-logo {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    line-height: 48px;
+    white-space: nowrap;
+    color: var(--brown);
+  }
+  .nb-logo-link { color: var(--brown); }
+  .nb-toggle { display: none; }
+  .nb-links { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .nb-item { text-align: right; white-space: nowrap; }
+  .nb-link { color: var(--brown); transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1); }
+  .nb-link.is-current { color: var(--soft); }
+  @media (hover: hover) {
+    .nb-link:hover { color: var(--soft); }
+  }
+
+  @media (max-width: 809.98px) {
+    .nb { z-index: 50; }
+    .nb-nav { flex-direction: column; justify-content: flex-start; gap: 0; height: 72px; padding: 0 16px; }
+    .nb-nav[data-open="true"] { overflow: visible; z-index: 50; }
+    .nb-bar { width: 100%; height: 72px; flex: none; cursor: pointer; }
+    .nb-toggle {
+      position: relative;
+      display: block;
+      flex: none;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: clip;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nb-line {
+      position: absolute;
+      left: 2px;
+      width: 20px;
+      height: 2px;
+      border-radius: 10px;
+      background-color: var(--brown);
+      transition: top var(--nb-spring), transform var(--nb-spring);
+    }
+    .nb-line-top { top: 6px; }
+    .nb-line-bottom { top: 16px; }
+    .nb-nav[data-open="true"] .nb-line-top { top: 11px; transform: rotate(45deg); }
+    .nb-nav[data-open="true"] .nb-line-bottom { top: 11px; transform: rotate(-45deg); }
+    /* Closed (Phone): the links sit in flow under the bar, clipped and transparent.
+       Open (Phone Open): an absolute full-width card. The CSS animates the
+       layout between the two with the variant spring, so do we. */
+    .nb-links {
+      position: absolute;
+      top: 72px;
+      left: 16px;
+      z-index: 50;
+      width: calc(100% - 32px);
+      align-items: flex-start;
+      gap: 16px;
+      padding: 0;
+      background-color: rgba(242, 242, 242, 0);
+      box-shadow: inset 0 0 0 1px rgba(228, 222, 219, 0), 0 24px 48px 0 rgba(43, 32, 32, 0);
+      opacity: 0;
+      visibility: hidden;
+      transition: left var(--nb-spring), width var(--nb-spring), padding var(--nb-spring), background-color var(--nb-spring), box-shadow var(--nb-spring), opacity var(--nb-spring), visibility 0s linear 0.4s;
+    }
+    .nb-nav[data-open="true"] .nb-links {
+      left: 0;
+      width: 100%;
+      padding: 24px 16px 32px;
+      background-color: var(--card);
+      box-shadow: inset 0 0 0 1px var(--line), 0 24px 48px 0 rgba(43, 32, 32, 0.18);
+      opacity: 1;
+      visibility: visible;
+      transition: left var(--nb-spring), width var(--nb-spring), padding var(--nb-spring), background-color var(--nb-spring), box-shadow var(--nb-spring), opacity var(--nb-spring), visibility 0s;
+    }
+    .nb-item { text-align: left; }
+  }
+  @media (max-width: 809.98px) and (prefers-reduced-motion: reduce) {
+    .nb-line, .nb-links { transition: none; }
+  }
+</style>

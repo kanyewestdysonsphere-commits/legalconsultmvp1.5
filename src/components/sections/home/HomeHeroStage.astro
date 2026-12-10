@@ -1,0 +1,161 @@
+---
+/**
+ * Home hero stage: brown stage with the signing photo and two
+ * floating file cards. Card appear effects (onMount, ease [0.23, 1, 0.32, 1]):
+ *   0417: y -140, rotate -8 -> rest rotate 3deg, 1.1s, delay 0.5s; signature x -24, 1s, delay 1.5s
+ *   0392: y -160, rotate 7  -> rest rotate -2deg, 1.1s, delay 0.8s; signature x -24, 1s, delay 1.8s
+ * Phone: cards scale 0.78 from the top-left corner.
+ */
+interface File {
+  label: string;
+  title: string;
+  signature: string;
+  signer: string;
+  date: string;
+}
+interface Props {
+  image: string;
+  imageAlt: string;
+  files: File[];
+}
+const { image, imageAlt, files } = Astro.props;
+const poses = [
+  { cls: 'hs-file-a', file: '--ap-y:-140px;--hs-r0:-8deg;--ap-dur:1.1s;--ap-delay:0.5s', sig: '--ap-x:-24px;--ap-dur:1s;--ap-delay:1.5s', line: '--ap-dur:1s;--ap-delay:1.5s' },
+  { cls: 'hs-file-b', file: '--ap-y:-160px;--hs-r0:7deg;--ap-dur:1.1s;--ap-delay:0.8s', sig: '--ap-x:-24px;--ap-dur:1s;--ap-delay:1.8s', line: '--ap-dur:1s;--ap-delay:1.8s' },
+];
+---
+<div class="hs">
+  <img class="hs-img" src={image} alt={imageAlt} width="1920" height="1080" decoding="async" fetchpriority="high" />
+  <div class="hs-inner">
+    {files.map((f, i) => (
+      <div class:list={['hs-file', poses[i].cls]} data-fx="appear" data-appear="mount" style={poses[i].file}>
+        <svg class="hs-tab" viewBox="0 0 178 34" width="178" height="34" aria-hidden="true"><path d="M0 16C0 5.333 5.333 0 16 0H150C162 0 164 34 178 34H0Z" /></svg>
+        <div class="hs-body">
+          <h4 class="hs-title t-heading-h4">{f.title}</h4>
+          <div class="hs-line hs-line-1"></div>
+          <div class="hs-line hs-line-2"></div>
+          <div class="hs-line hs-line-3"></div>
+          <p class="hs-sig" data-fx="appear" data-appear="mount" style={poses[i].sig}>{f.signature}</p>
+          <div class="hs-sigline" data-fx="appear" data-appear="mount" style={poses[i].line}></div>
+          <p class="hs-meta hs-signer">{f.signer}</p>
+          <p class="hs-meta hs-date">{f.date}</p>
+        </div>
+        <p class="hs-label t-label">{f.label}</p>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .hs {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    height: 718px;
+    overflow: clip;
+    background: var(--brown);
+  }
+  .hs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  /* Moldovan carpet border along the foot of the photo: a woven strip, tiled seamlessly (/assets/foto/covor.webp). */
+  .hs::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 96px;
+    background: url('/assets/foto/covor.webp') repeat-x left top / auto 100%;
+    box-shadow: 0 -3px 0 var(--olive);
+    pointer-events: none;
+  }
+  @media (max-width: 809.98px) { .hs::after { height: 64px; } }
+  .hs-inner { position: relative; z-index: 1; flex: 1 0 0; width: 1px; max-width: 1440px; height: 100%; }
+  .hs-file {
+    --hs-scale: 1;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 420px;
+    height: 309px;
+  }
+  .hs-file-a { --hs-rot: 3deg; top: 21px; left: 110px; }
+  .hs-file-b { --hs-rot: -2deg; top: 319px; left: 360px; }
+  /* The appear pose is composed with the card's own rotate/scale (order: translate, scale, rotate).
+     --hs-rest is the resting transform; the no-JS fallback animation lands on it too. */
+  .hs-file { --hs-rest: scale(var(--hs-scale)) rotate(var(--hs-rot)); }
+  .hs-file.hs-file[data-fx~='appear'] {
+    transform: translateY(var(--ap-y, 0px)) scale(var(--hs-scale)) rotate(var(--hs-r0));
+    animation-name: hs-nojs-show;
+  }
+  .hs-file.hs-file[data-fx~='appear'].is-in { transform: var(--hs-rest); }
+  .hs-tab { flex: none; width: 178px; height: 34px; fill: var(--paper); }
+  .hs-body {
+    position: relative;
+    flex: 1 0 0;
+    width: 100%;
+    height: 1px;
+    border-radius: 0 14px 14px 14px;
+    background: var(--paper);
+    box-shadow: 0 26px 30px rgba(0, 0, 0, 0.35);
+  }
+  .hs-title { position: absolute; top: 37px; left: 26px; width: 372px; color: var(--brown); }
+  .hs-line { position: absolute; left: 26px; height: 7px; border-radius: 1px; background: var(--line); }
+  .hs-line-1 { top: 135px; width: 360px; }
+  .hs-line-2 { top: 155px; width: 340px; }
+  .hs-line-3 { top: 175px; width: 360px; }
+  .hs-sig {
+    position: absolute;
+    white-space: pre;
+    color: var(--orange-ink);
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0em;
+    line-height: 88px;
+  }
+  .hs-file-a .hs-sig { --hs-sr: 4deg; top: 171px; left: 34px; font-family: 'Mrs Saint Delafield', cursive; font-size: 58px; }
+  .hs-file-b .hs-sig { --hs-sr: 0deg; top: 174px; left: 32px; font-family: 'Herr Von Muellerhoff', cursive; font-size: 60px; }
+  .hs-sig { --hs-rest: rotate(var(--hs-sr)); }
+  .hs-sig.hs-sig[data-fx~='appear'] { transform: translateX(var(--ap-x, 0px)) rotate(var(--hs-sr)); animation-name: hs-nojs-show; }
+  .hs-sig.hs-sig[data-fx~='appear'].is-in { transform: var(--hs-rest); }
+  .hs-sigline { position: absolute; top: 239px; left: 26px; width: 210px; height: 1px; background: var(--orange); }
+  /* Layer opacity 0.6 is the resting value the appear fades up to. */
+  .hs-sigline { --hs-op: 0.6; --hs-rest: none; }
+  .hs-sigline.hs-sigline[data-fx~='appear'] { animation-name: hs-nojs-show; }
+  .hs-sigline.hs-sigline[data-fx~='appear'].is-in { opacity: 0.6; }
+  .hs-meta {
+    position: absolute;
+    top: 248px;
+    white-space: pre;
+    color: var(--soft);
+    font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 14px;
+  }
+  .hs-signer { left: 26px; }
+  .hs-date { right: 26px; }
+  .hs-label { position: absolute; top: 13px; left: 22px; white-space: pre; color: var(--orange-ink); }
+  @media (max-width: 1439.98px) {
+    .hs { height: 640px; }
+    .hs-file-a { top: 20px; left: 24px; }
+    .hs-file-b { top: 300px; left: 330px; }
+  }
+  @media (max-width: 809.98px) {
+    .hs { flex-direction: column; justify-content: center; height: 560px; }
+    .hs-inner { flex: none; width: 100%; }
+    .hs-file { --hs-scale: 0.78; transform-origin: 0 0; }
+    .hs-file-a { top: 10px; left: 8px; }
+    .hs-file-b { top: 240px; left: 40px; }
+  }
+  .hs-file.hs-file[data-fx~='appear'].is-in,
+  .hs-sig.hs-sig[data-fx~='appear'].is-in,
+  .hs-sigline.hs-sigline[data-fx~='appear'].is-in { animation: none; }
+  @keyframes hs-nojs-show { to { opacity: var(--hs-op, 1); transform: var(--hs-rest); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hs-file.hs-file[data-fx~='appear'] { transform: scale(var(--hs-scale)) rotate(var(--hs-rot)) !important; }
+    .hs-sig.hs-sig[data-fx~='appear'] { transform: rotate(var(--hs-sr)) !important; }
+    .hs-sigline.hs-sigline[data-fx~='appear'] { opacity: 0.6 !important; }
+  }
+</style>

@@ -1,0 +1,154 @@
+---
+/**
+ * A folder with two tabs. Clicking the inactive tab swaps the content
+ * (scripts/fx/practice-folder.js); the body's top-left corner rounds to 18px on the second tab,
+ * variant transition tween 0.5s, ease [0.23, 1, 0.32, 1]. Phone variants (≤809.98px) narrow
+ * the tabs (190 / 218px) and stack the body.
+ */
+import Button from './Button.astro';
+/** A row: name and description; `price` (optional) sits in the right-hand column. */
+interface Service { name: string; description: string; price?: string }
+interface Tab {
+  label: string;
+  cover: string;
+  coverAlt: string;
+  caption: string;
+  services: Service[];
+  button: { label: string; href: string };
+}
+interface Props {
+  tabs: Tab[];
+  /** 0 = first tab open, 1 = second tab open. */
+  active?: number;
+  class?: string;
+}
+const { tabs, active = 0, class: cls } = Astro.props;
+---
+<div class:list={['pf', cls]} data-fx="practice-folder" data-active={active}>
+  <div class="pf-tabs" role="tablist">
+    {tabs.map((t, i) => (
+      <button class:list={['pf-tab', `pf-tab-${i + 1}`]} type="button" role="tab" aria-selected={i === active ? 'true' : 'false'} data-pf-tab={i}>
+        {i === 0 ? (
+          <>
+            <svg class="pf-shape pf-shape-on" viewBox="0 0 258 41" preserveAspectRatio="none" aria-hidden="true"><path d="M0 41V16Q0 0 16 0H230C244 0 246 41 258 41Z" /></svg>
+            <svg class="pf-shape pf-shape-off pf-shape-tall" viewBox="0 0 258 59" preserveAspectRatio="none" aria-hidden="true"><path d="M0 41V16Q0 0 16 0H230C244 0 246 41 258 41Z" /><path d="M0 41H18A18 18 0 0 0 0 59Z" /></svg>
+          </>
+        ) : (
+          <>
+            <svg class="pf-shape pf-shape-on" viewBox="0 0 273 41" preserveAspectRatio="none" aria-hidden="true"><path d="M0 41C12 41 14 0 28 0H245C257 0 259 41 273 41Z" /></svg>
+            <svg class="pf-shape pf-shape-off" viewBox="0 0 273 41" preserveAspectRatio="none" aria-hidden="true"><path d="M0 41C12 41 14 0 28 0H245C257 0 259 41 273 41Z" /></svg>
+          </>
+        )}
+        <span class="pf-tab-label t-body-m">{t.label}</span>
+      </button>
+    ))}
+  </div>
+  <div class="pf-body">
+    {tabs.map((t, i) => (
+      <div class="pf-panel" role="tabpanel" data-pf-panel={i} hidden={i !== active}>
+        <div class="pf-media">
+          <div class="pf-cover">
+            <img src={t.cover} alt={t.coverAlt} width="1280" height="854" loading="lazy" decoding="async" />
+          </div>
+          <p class="pf-caption t-body-s">{t.caption}</p>
+        </div>
+        <div class="pf-services">
+          <div class="pf-list">
+            {t.services.map((s) => (
+              <div class="pf-service">
+                <div class="pf-main">
+                  <p class="pf-name t-body-l">{s.name}</p>
+                  <p class="pf-desc t-body-s">{s.description}</p>
+                </div>
+                {s.price && <p class="pf-price">{s.price}</p>}
+              </div>
+            ))}
+          </div>
+          <Button label={t.button.label} href={t.button.href} />
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .pf {
+    --pf-ease: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    background: #ffffff;
+  }
+  .pf-tabs { position: relative; z-index: 2; width: 100%; height: 41px; flex: none; }
+  .pf-tab {
+    position: absolute;
+    top: 0;
+    height: 41px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pf-tab-1 { left: 0; width: 258px; z-index: 3; }
+  .pf-tab-2 { left: 200px; width: 273px; z-index: 1; }
+  .pf-shape { position: absolute; top: 0; left: 0; width: 100%; height: 41px; }
+  .pf-shape-tall { height: 59px; }
+  .pf-shape-on { fill: var(--folder); }
+  .pf-shape-off { fill: var(--folder-off); }
+  .pf-tab-label { position: absolute; top: 9px; white-space: pre; color: var(--orange-ink); }
+  .pf-tab-1 .pf-tab-label { left: 26px; }
+  .pf-tab-2 .pf-tab-label { left: 60px; }
+  .pf-tab[aria-selected='true'] .pf-tab-label { color: var(--brown); }
+  .pf-tab[aria-selected='true'] .pf-shape-off,
+  .pf-tab[aria-selected='false'] .pf-shape-on { display: none; }
+  .pf[data-active='1'] .pf-tab-1 { z-index: 1; }
+  .pf[data-active='1'] .pf-tab-2 { z-index: 3; }
+  .pf-body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    border-radius: 0 18px 18px 18px;
+    background: var(--folder);
+    transition: border-radius var(--pf-ease);
+  }
+  .pf[data-active='1'] .pf-body { border-radius: 18px; }
+  .pf-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 120px;
+    width: 100%;
+    padding: 61px 40px 31px 36px;
+  }
+  .pf-panel[hidden] { display: none; }
+  .pf-media { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; width: 420px; max-width: 100%; padding: 19px 0 0; flex: none; }
+  .pf-cover { position: relative; width: 100%; height: 300px; border-radius: 14px; overflow: clip; }
+  .pf-cover img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .pf-caption { width: 420px; max-width: 100%; color: var(--brown); }
+  .pf-services { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; flex: 1 0 0; width: 1px; min-width: 360px; }
+  .pf-list { display: flex; flex-direction: column; width: 100%; border-top: 4px double var(--rule); }
+  .pf-service { display: flex; align-items: baseline; gap: 24px; width: 100%; padding: 18px 0; border-bottom: 4px double var(--rule); }
+  .pf-main { display: flex; flex-direction: column; gap: 4px; flex: 1 0 0; min-width: 0; }
+  .pf-name { color: var(--brown); }
+  .pf-desc { max-width: 46ch; color: var(--soft); }
+  .pf-price { flex: none; margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--brown); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--orange-ink); }
+  @media (max-width: 809.98px) {
+    .pf-tab-1 { width: 190px; }
+    .pf-tab-2 { left: 140px; width: 218px; }
+    .pf-tab-1 .pf-tab-label { left: 20px; }
+    .pf-tab-2 .pf-tab-label { left: 44px; }
+    .pf-panel { flex-direction: column; flex-wrap: nowrap; gap: 32px; padding: 28px 20px; }
+    .pf-media { width: 100%; padding: 0; }
+    .pf-cover { height: 220px; }
+    .pf-caption { width: 100%; }
+    .pf-services { flex: none; width: 100%; min-width: 0; }
+    .pf-service { gap: 16px; padding: 14px 0; }
+    .pf-price { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-body { transition: none; }
+  }
+</style>

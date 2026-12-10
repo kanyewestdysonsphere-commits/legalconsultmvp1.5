@@ -1,0 +1,188 @@
+---
+/**
+ * Site footer: the card panel
+ * (brand + about, Navigation, Offices, big email + socials) and the bottom row
+ * (copyright, legal links). On Tablet/Phone the footer carries its own copy of
+ * the textured background, without the dark overlay.
+ * Links use the "Footer link" style: soft, on-brown-muted on hover, 0.2s ease
+ * [0.44, 0, 0.56, 1]. The logo uses "Logo link" (no hover change).
+ */
+import linkedin from '../../icons/linkedin.svg?raw';
+import x from '../../icons/x.svg?raw';
+import threads from '../../icons/threads.svg?raw';
+
+interface Link { label: string; href: string }
+interface Office { city: string; phone: string }
+interface Social { label: string; href: string; icon: string }
+interface Props {
+  logo: string;
+  logoHref: string;
+  about: string;
+  navTitle: string;
+  navLabel: string;
+  nav: Link[];
+  officesTitle: string;
+  offices: Office[];
+  email: string;
+  emailHref: string;
+  socials: Social[];
+  copyright: string;
+  legal: Link[];
+  texture: string;
+  textureAlt: string;
+}
+const { logo, logoHref, about, navTitle, navLabel, nav, officesTitle, offices, email, emailHref, socials, copyright, legal, texture, textureAlt } = Astro.props;
+const icons: Record<string, string> = { linkedin, x, threads };
+---
+<footer class="ft">
+  <img class="ft-texture" src={texture} alt={textureAlt} width="1600" height="900" loading="lazy" decoding="async" />
+  <div class="ft-panel">
+    <div class="ft-cols">
+      <div class="ft-brand">
+        <p class="ft-logo"><a class="ft-logo-link" href={logoHref}><img class="lc-mark" src="/brand/lc-icon.svg" alt="" width="160" height="202" /><span>{logo}</span></a></p>
+        <div class="ft-about">
+          <p class="ft-about-text t-body-m">{about}</p>
+        </div>
+      </div>
+      <nav class="ft-nav" aria-label={navLabel}>
+        <p class="ft-title t-body-m">{navTitle}</p>
+        {nav.map((l) => (
+          <p class="ft-nav-item t-body-m"><a class="ft-link" href={l.href}>{l.label}</a></p>
+        ))}
+      </nav>
+      <div class="ft-offices">
+        <p class="ft-title t-body-m">{officesTitle}</p>
+        {offices.map((o) => (
+          <p class="ft-office t-body-m">{o.city}<br />{o.phone}</p>
+        ))}
+      </div>
+    </div>
+    <div class="ft-email-row">
+      <h2 class="ft-email t-heading-h2"><a class="ft-link" href={emailHref}>{email}</a></h2>
+      <div class="ft-social">
+        {socials.map((s) => (
+          <a class="ft-social-link" href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+            <span class="ft-icon" set:html={icons[s.icon]} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p class="ft-copy t-body-s">{copyright}</p>
+    <div class="ft-legal">
+      {legal.map((l) => (
+        <p class="ft-legal-item t-body-s"><a class="ft-link" href={l.href}>{l.label}</a></p>
+      ))}
+    </div>
+  </div>
+</footer>
+<style>
+  .lc-mark { display: inline-block; width: auto; height: 1.4em; margin-right: 0.45em; vertical-align: -0.34em; }
+  .ft {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 40px 20px 20px;
+  }
+  .ft-texture { display: none; }
+  .ft-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 120px;
+    width: 100%;
+    max-width: 1280px;
+    padding: 40px;
+    border-radius: 18px;
+    background-color: var(--card);
+  }
+  .ft-cols { display: flex; align-items: flex-start; width: 100%; }
+  .ft-brand { display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: 102px; width: 660px; }
+  .ft-logo {
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    line-height: 48px;
+    white-space: nowrap;
+    color: var(--brown);
+  }
+  .ft-logo-link { color: var(--brown); }
+  .ft-about { display: flex; flex-direction: column; gap: 14px; width: 340px; }
+  .ft-about-text { color: var(--brown); }
+  .ft-nav { display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: 10px; width: 300px; }
+  .ft-title { color: var(--soft); white-space: nowrap; }
+  .ft-nav-item, .ft-legal-item { white-space: nowrap; color: var(--brown); }
+  .ft-link { color: var(--soft); transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1); }
+  @media (hover: hover) {
+    .ft-link:hover { color: var(--on-brown-muted); }
+  }
+  .ft-offices { display: flex; flex: 1 0 0; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 0; }
+  .ft-office { color: var(--brown); white-space: nowrap; }
+  .ft-email-row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .ft-email { color: var(--brown); white-space: nowrap; }
+  .ft-social { display: flex; align-items: center; gap: 10px; }
+  .ft-social-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    color: var(--brown);
+  }
+  .ft-social-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--line);
+    pointer-events: none;
+  }
+  .ft-icon { display: block; width: 18px; height: 18px; }
+  .ft-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1240px;
+    margin-top: 16px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: rgba(44, 46, 34, 0.88);   /* olive band: legible over the marble veins */
+  }
+  .ft-copy { color: var(--on-brown); white-space: nowrap; }
+  .ft-bottom .ft-legal-item, .ft-bottom .ft-link { color: var(--on-brown); }
+  .ft-legal { display: flex; align-items: center; gap: 28px; }
+  .ft-legal-item { color: var(--soft); }
+
+  @media (max-width: 1439.98px) {
+    .ft { padding: 16px 20px; }
+    .ft-texture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+    .ft-panel { gap: 72px; }
+    .ft-cols { flex-wrap: wrap; gap: 56px; }
+    .ft-brand { width: 100%; gap: 56px; }
+    .ft-about { width: 100%; }
+    .ft-nav, .ft-offices { flex: none; width: calc(40% - 0px); }
+    .ft-email-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 32px; }
+  }
+  @media (max-width: 809.98px) {
+    .ft { padding: 20px 20px 16px; }
+    .ft-panel { gap: 56px; padding: 28px 20px; }
+    .ft-cols { flex-direction: column; flex-wrap: nowrap; }
+    .ft-nav, .ft-offices { width: 100%; }
+    .ft-email { width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: 28px; }
+    .ft-logo { font-size: 28px; }
+    .ft-copy { white-space: normal; }
+    .ft-bottom { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+/**
+ * Insights "Featured list" (XhNHClrDX): the one CMS item with featured = true, as a wide folder.
+ * The whole folder is the link; the "Read article" Button inside renders without its own link.
+ */
+import Button from '../../ui/Button.astro';
+import tab from '../../../icons/article-tab.svg?raw';
+interface Props {
+  href: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  readTime: string;
+  author: string;
+  date: string;
+  cover: string;
+  coverAlt?: string;
+  avatar: { src: string; alt: string };
+  readLabel: string;
+}
+const { href, title, excerpt, category, readTime, author, date, cover, coverAlt = '', avatar, readLabel } = Astro.props;
+---
+<div class="ift">
+  <a class="ift-article" href={href}>
+    <span class="ift-tab" aria-hidden="true" set:html={tab} />
+    <div class="ift-body">
+      <div class="ift-cover">
+        <img class="ift-img" src={cover} alt={coverAlt} width="1280" height="960" decoding="async" />
+      </div>
+      <div class="ift-col">
+        <div class="ift-head">
+          <h2 class="ift-title ift-title-d t-heading-h2">{title}</h2>
+          <h3 class="ift-title ift-title-t t-heading-h3">{title}</h3>
+          <h4 class="ift-title ift-title-p t-heading-h4">{title}</h4>
+          <p class="ift-excerpt t-body-l">{excerpt}</p>
+        </div>
+        <div class="ift-foot">
+          <div class="ift-author">
+            <img class="ift-avatar" src={avatar.src} alt={avatar.alt} width="44" height="44" decoding="async" />
+            <div class="ift-name">
+              <p class="ift-author-name t-body-m">{author}</p>
+              <p class="ift-date t-body-s">{date}</p>
+            </div>
+          </div>
+          <Button label={readLabel} variant="primary" asSpan />
+        </div>
+      </div>
+    </div>
+    <div class="ift-tab-label">
+      <p class="ift-meta t-body-s">{category}</p>
+      <p class="ift-meta t-body-s" aria-hidden="true">·</p>
+      <p class="ift-meta t-body-s">{readTime}</p>
+    </div>
+  </a>
+</div>
+
+<style>
+  .ift {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1320px;
+    padding: 20px;
+  }
+  .ift-article { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+  .ift-tab { display: block; width: 178px; height: 34px; flex: none; }
+  .ift-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+    padding: 16px;
+    background: var(--card);
+    border-radius: 0 16px 16px 16px;
+  }
+  .ift-cover { width: 720px; height: 456px; flex: none; border-radius: 10px; }
+  .ift-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .ift-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1 0 0;
+    min-width: 0;
+    min-height: 456px;
+    padding: 36px 24px 24px 0;
+  }
+  .ift-head { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; width: 100%; }
+  .ift-title { color: var(--brown); width: 100%; }
+  .ift-title-t, .ift-title-p { display: none; }
+  .ift-excerpt { color: var(--soft); width: 100%; }
+  .ift-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; width: 100%; }
+  .ift-author { display: flex; align-items: center; gap: 14px; width: 100%; }
+  .ift-avatar { width: 44px; height: 44px; flex: none; border-radius: 99px; object-fit: cover; }
+  .ift-name { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ift-author-name { color: var(--brown); white-space: nowrap; }
+  .ift-date { color: var(--soft); white-space: nowrap; }
+  .ift-tab-label { position: absolute; top: 8px; left: 18px; display: flex; align-items: center; gap: 4px; }
+  .ift-meta { color: var(--soft); white-space: nowrap; }
+  @media (max-width: 1439.98px) {
+    .ift-body { flex-direction: column; gap: 24px; }
+    .ift-cover { width: 100%; height: 340px; }
+    .ift-col { flex: none; width: 100%; height: auto; justify-content: flex-start; gap: 24px; padding: 0 24px 24px; }
+    .ift-head { gap: 24px; }
+    .ift-title-d { display: none; }
+    .ift-title-t { display: block; }
+    .ift-foot { gap: 24px; }
+  }
+  @media (max-width: 809.98px) {
+    .ift-cover { height: 220px; }
+    .ift-col { padding: 0 16px 16px; }
+    .ift-title-t { display: none; }
+    .ift-title-p { display: block; }
+  }
+</style>

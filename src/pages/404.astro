@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import NotFoundMessage from '../components/sections/notfound/NotFoundMessage.astro';
+const c = site.notFound;
+---
+<Base route="/404" noindex cta={false}>
+  <NotFoundMessage code={c.code} stamp={c.stamp} headline={c.headline} headlineSoft={c.headlineSoft} lead={c.lead} buttons={c.buttons} />
+</Base>

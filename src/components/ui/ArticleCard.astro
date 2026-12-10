@@ -1,0 +1,133 @@
+---
+/**
+ * Article card. Props: category, read time, title, excerpt, cover.
+ * Hover variant: cover image scales to 1.06, the arrow chip fades in (tween 0.6s [0.21, 0.61, 0.35, 1]).
+ * The link lives on the wrapping collection item, so the card itself is not a link.
+ */
+import tab from '../../icons/article-tab.svg?raw';
+interface Props {
+  category: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  cover: string;
+  coverAlt?: string;
+  readLabel: string;
+  arrow: string;
+  class?: string;
+}
+const { category, readTime, title, excerpt, cover, coverAlt = '', readLabel, arrow, class: cls } = Astro.props;
+---
+<div class:list={['ac', cls]}>
+  <span class="ac-tab" aria-hidden="true" set:html={tab} />
+  <div class="ac-body">
+    <div class="ac-cover">
+      <img class="ac-img" src={cover} alt={coverAlt} width="1280" height="960" loading="lazy" decoding="async" />
+    </div>
+    <div class="ac-content">
+      <div class="ac-text">
+        <h4 class="ac-title t-heading-h4">{title}</h4>
+        <p class="ac-excerpt t-body-m">{excerpt}</p>
+      </div>
+      <div class="ac-read">
+        <p class="ac-read-label t-button">{readLabel}</p>
+        <div class="ac-arrow-box">
+          <div class="ac-fill"></div>
+          <p class="ac-arrow t-button" aria-hidden="true">{arrow}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ac-tab-label">
+    <p class="ac-meta t-body-s">{category}</p>
+    <p class="ac-meta t-body-s">{readTime}</p>
+  </div>
+</div>
+
+<style>
+  .ac {
+    --ac-ease: cubic-bezier(0.21, 0.61, 0.35, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 524px;
+    background: #ffffff;
+  }
+  .ac-tab { display: block; width: 178px; height: 34px; flex: none; }
+  .ac-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    height: 490px;
+    flex: none;
+    padding: 20px 16px 16px;
+    background: var(--folder);
+    border-radius: 0 16px 16px 16px;
+  }
+  .ac-cover {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    flex: none;
+    overflow: clip;
+    border-radius: 10px;
+  }
+  .ac-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.6s var(--ac-ease);
+  }
+  .ac-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1 0 0;
+    min-height: 0;
+    width: 100%;
+    padding: 0 16px;
+  }
+  .ac-text { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+  .ac-title { color: var(--brown); }
+  .ac-excerpt { color: var(--soft); }
+  .ac-read { display: flex; align-items: center; gap: 12px; }
+  .ac-read-label { color: var(--brown); white-space: nowrap; }
+  .ac-arrow-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+  }
+  .ac-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: var(--brown);
+    opacity: 0;
+    transition: opacity 0.6s var(--ac-ease);
+  }
+  .ac-arrow { position: relative; color: var(--on-brown); opacity: 0; transition: opacity 0.6s var(--ac-ease); }
+  .ac-tab-label {
+    position: absolute;
+    top: 9px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ac-meta { color: var(--soft); white-space: nowrap; }
+  .ac-meta:first-child { color: var(--orange-ink); }
+  @media (hover: hover) {
+    .ac:hover .ac-img { transform: scale(1.06); }
+    .ac:hover .ac-fill, .ac:hover .ac-arrow { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ac-img, .ac-fill, .ac-arrow { transition: none; }
+  }
+</style>

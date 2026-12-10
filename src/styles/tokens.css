@@ -1,0 +1,68 @@
+/* Design tokens: colours and the type scale. */
+:root {
+  --bg: #FDFDFD;
+  --card: #F6F0E8; /* was #F2F2F2; warmed to sit with the cream folders */
+  --brown: #493737;
+  --brown-deep: #2B2020;
+  --soft: #7D6D68;
+  --skin: #C9A18A;
+  --line: #E4DEDB;
+  --on-brown: #F3EEEA;
+  --on-brown-muted: #C2B3AC;
+  --error: #A6402F;
+  /* LegalConsult.md accents, from the live site's palette */
+  --orange: #E8731F;
+  --orange-light: #F39A3D;
+  --orange-deep: #C95C10;
+  --orange-ink: #A84A0C;
+  --cream: #EFE6DA;
+  --paper: #FCF8F2;
+  --display: 'Libre Caslon Display', Georgia, 'Times New Roman', serif;
+  --serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --ink: #1D150E;
+  --olive: #3A3C2D;        /* from the first design: dark blocks, footer */
+  --olive-deep: #2C2E22;
+  --rule: #CDBFB0;         /* double rules, after the double-line walls of the first design */
+  --typed: 'Cutive Mono', 'Courier New', monospace;   /* typed labels on folder tabs */          /* text on orange buttons */
+  --folder: #EFE6DA;      /* folder cards on the home page and article cards */
+  --folder-off: #F7F1E8;  /* inactive folder tab */
+}
+/* Heading/H1 (VPgAFx2Mf), colour var(--token-LYAJOthkS) */
+.t-heading-h1 { font-family: var(--display); font-weight: 400; font-style: normal; text-wrap: balance; font-size: 50px; letter-spacing: -0.005em; line-height: 1.04em; }
+@media (min-width: 810px) { .t-heading-h1 { font-size: 66px; } }
+@media (min-width: 1200px) { .t-heading-h1 { font-size: 92px; } }
+/* Heading/H2 (W077iRmZa), colour var(--token-LYAJOthkS) */
+.t-heading-h2 { font-family: var(--display); font-weight: 400; font-style: normal; text-wrap: balance; font-size: 40px; letter-spacing: -0.005em; line-height: 1.06em; }
+@media (min-width: 810px) { .t-heading-h2 { font-size: 54px; } }
+@media (min-width: 1200px) { .t-heading-h2 { font-size: 72px; } }
+/* Heading/H3 (Jgta7zYjp), colour var(--token-LYAJOthkS) */
+.t-heading-h3 { font-family: var(--display); font-weight: 400; font-style: normal; text-wrap: balance; font-size: 34px; letter-spacing: 0em; line-height: 1.12em; }
+@media (min-width: 810px) { .t-heading-h3 { font-size: 40px; } }
+@media (min-width: 1200px) { .t-heading-h3 { font-size: 48px; } }
+/* Heading/H4 (ZuvG61oGV), colour var(--token-LYAJOthkS) */
+.t-heading-h4 { font-family: var(--serif); font-weight: 400; font-style: normal; text-wrap: balance; font-size: 24px; letter-spacing: 0em; line-height: 1.25em; }
+@media (min-width: 810px) { .t-heading-h4 { font-size: 26px; } }
+@media (min-width: 1200px) { .t-heading-h4 { font-size: 29px; } }
+/* Heading/H5 (gasN2Ck8v), colour var(--token-LYAJOthkS) */
+.t-heading-h5 { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-style: normal; font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; text-wrap: balance; font-size: 18px; letter-spacing: -0.01em; line-height: 1.2em; }
+@media (min-width: 810px) { .t-heading-h5 { font-size: 22px; letter-spacing: -0.01em; line-height: 1.2em; } }
+@media (min-width: 1440px) { .t-heading-h5 { font-size: 24px; letter-spacing: -0.01em; line-height: 1.2em; } }
+/* Numbers (xYDfZJwRA), colour var(--token-LYAJOthkS) */
+.t-numbers { font-family: var(--display); font-weight: 400; font-style: normal; font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; font-size: 56px; letter-spacing: -0.02em; line-height: 1.1em; }
+@media (min-width: 540px) { .t-numbers { font-size: 60px; letter-spacing: -0.02em; line-height: 1.1em; } }
+@media (min-width: 640px) { .t-numbers { font-size: 64px; letter-spacing: -0.02em; line-height: 1.1em; } }
+@media (min-width: 810px) { .t-numbers { font-size: 72px; letter-spacing: -0.02em; line-height: 1.1em; } }
+@media (min-width: 1200px) { .t-numbers { font-size: 96px; letter-spacing: -0.02em; line-height: 1.1em; } }
+/* Body/L (I1A_xgxQh), colour var(--token-LYAJOthkS) */
+.t-body-l { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-style: normal; font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; font-size: 18px; letter-spacing: 0em; line-height: 1.4em; }
+/* Body/M (YjEvXhCYR), colour var(--token-LYAJOthkS) */
+.t-body-m { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-style: normal; font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; font-size: 16px; letter-spacing: 0em; line-height: 1.4em; }
+/* Body/S (ahwhYOcyz), colour var(--token-LYAJOthkS) */
+.t-body-s { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-style: normal; font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; font-size: 14px; letter-spacing: 0em; line-height: 1.4em; }
+/* Label (bDCy45K92), colour var(--token-LYAJOthkS) */
+.t-label { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-style: normal; font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; font-size: 13px; letter-spacing: 0em; line-height: 1.4em; }
+/* Button (DEW9lpJdb), colour var(--token-LYAJOthkS) */
+.t-button { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-style: normal; font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1; font-size: 16px; letter-spacing: 0em; line-height: 1.4em; }
+/* link style Nav link LnSgTXL3a: {"id": "LnSgTXL3a", "name": "Nav link", "link": {"textColor": "var(--token-LYAJOthkS)", "hover": {"textColor": "var(--token-hVHa5f464)"}, "current": {"textColor": "var(--token-hVHa5f464)"}, "transition": {"type": "tween", "ease": [0.44, 0, 0.56, 1], "duration": "0.2s", "delay": "0s"}}} */
+/* link style Footer link Rx8eJc_jS: {"id": "Rx8eJc_jS", "name": "Footer link", "link": {"textColor": "var(--token-hVHa5f464)", "hover": {"textColor": "var(--token-GQUIOM10H)"}, "current": {"textColor": "var(--token-hVHa5f464)"}, "transition": {"type": "tween", "ease": [0.44, 0, 0.56, 1], "duration": "0.2s", "delay": "0s"}}} */
+/* link style Logo link AQxYFhQQC: {"id": "AQxYFhQQC", "name": "Logo link", "link": {"textColor": "var(--token-LYAJOthkS)", "hover": {"textColor": "var(--token-LYAJOthkS)"}, "current": {"textColor": "var(--token-LYAJOthkS)"}, "transition": {"type": "tween", "ease": [0.44, 0, 0.56, 1], "duration": "0.2s", "delay": "0s"}}} */

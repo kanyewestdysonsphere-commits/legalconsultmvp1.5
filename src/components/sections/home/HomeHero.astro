@@ -1,0 +1,53 @@
+---
+/**
+ * Home hero. h1 word reveal on load (scripts/fx/text-reveal.js);
+ * subheadline and button appear onMount (y 24, 0.8s, delays 0.5s / 0.65s).
+ */
+import Button from '../../ui/Button.astro';
+interface Props {
+  headline: string;
+  /** Second line under the h1, in the accent colour. */
+  kicker?: string;
+  subheadline: string;
+  button: { label: string; href: string };
+}
+const { headline, kicker, subheadline, button } = Astro.props;
+---
+<section class="hh">
+  <div class="hh-head">
+    <h1 class="hh-title t-heading-h1" data-fx="text-reveal">{headline}</h1>
+    {kicker && <p class="hh-kicker t-heading-h3" data-fx="appear" data-appear="mount" style="--ap-y:16px;--ap-dur:0.8s;--ap-delay:0.35s">{kicker}</p>}
+  </div>
+  <div class="hh-row">
+    <p class="hh-sub t-body-l" data-fx="appear" data-appear="mount" style="--ap-y:24px;--ap-dur:0.8s;--ap-delay:0.5s">{subheadline}</p>
+    <div class="hh-cta" data-fx="appear" data-appear="mount" style="--ap-y:24px;--ap-dur:0.8s;--ap-delay:0.65s">
+      <Button label={button.label} href={button.href} />
+    </div>
+  </div>
+</section>
+<style>
+  .hh {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 48px 40px 56px;
+  }
+  .hh-head { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+  .hh-title { width: 100%; max-width: 1100px; color: var(--brown); }
+  .hh-kicker { color: var(--orange-ink); }
+  .hh-row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .hh-sub { width: 560px; color: var(--brown); }
+  .hh-cta { flex: none; }
+  @media (max-width: 1439.98px) {
+    .hh { padding: 32px 40px 48px; }
+    .hh-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 24px; }
+    .hh-sub { width: 100%; max-width: 560px; }
+  }
+  @media (max-width: 809.98px) {
+    .hh { gap: 28px; padding: 24px 16px 40px; }
+  }
+</style>

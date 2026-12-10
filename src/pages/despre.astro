@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import IntroHero from '../components/sections/about/IntroHero.astro';
+import AboutCover from '../components/sections/about/AboutCover.astro';
+import AboutFacts from '../components/sections/about/AboutFacts.astro';
+import AboutPrinciples from '../components/sections/about/AboutPrinciples.astro';
+import AboutConsultant from '../components/sections/about/AboutConsultant.astro';
+import OfficesGrid from '../components/sections/about/OfficesGrid.astro';
+const c = site.about;
+---
+<Base route="/despre">
+  <IntroHero headline={c.hero.headline} headlineSoft={c.hero.headlineSoft} lead={c.hero.lead} wide pad="about" />
+  <AboutCover src={c.cover.src} alt={c.cover.alt} width={c.cover.width} height={c.cover.height} />
+  <AboutFacts facts={c.facts} />
+  <AboutConsultant {...c.consultant} />
+  <AboutPrinciples pill={c.principles.pill} heading={c.principles.heading} items={c.principles.items} />
+  <OfficesGrid pill={c.offices.pill} heading={c.offices.heading} items={c.offices.items} bottom={140} />
+</Base>

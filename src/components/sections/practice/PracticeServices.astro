@@ -1,0 +1,79 @@
+---
+/**
+ * Services section: label column (Pill + H3) and six numbered rows.
+ * rowPad: vertical row padding on Desktop/Tablet; Phone is always 28px.
+ * Appear: Pill y20 0.7s; H3 y32 0.9s +0.08s; each row y24 0.8s.
+ */
+import Pill from '../../ui/Pill.astro';
+interface Props {
+  pill: string;
+  title: string;
+  /** `price` (optional) sits in its own column on the right. */
+  items: { title: string; text: string; price?: string }[];
+  rowPad?: string;
+}
+const { pill, title, items, rowPad = '24px' } = Astro.props;
+---
+<section class="psv-section" style={`--psv-pad:${rowPad}`}>
+  <div class="psv-label">
+    <Pill label={pill} border="skin" data-fx="appear" style="--ap-y:20px;--ap-dur:0.7s;--ap-delay:0s" />
+    <h3 class="psv-heading t-heading-h3" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s;--ap-delay:0.08s">{title}</h3>
+  </div>
+  <div class="psv-rows">
+    <div class="psv-divider"></div>
+    {items.map((s) => (
+      <>
+        <div class="psv-row" data-fx="appear" style="--ap-y:24px;--ap-dur:0.8s;--ap-delay:0s">
+          <div class="psv-text">
+            <h3 class="psv-title">{s.title}</h3>
+            <p class="psv-desc t-body-m">{s.text}</p>
+          </div>
+          {s.price && <p class="psv-price">{s.price}</p>}
+        </div>
+        <div class="psv-divider"></div>
+      </>
+    ))}
+  </div>
+</section>
+<style>
+  .psv-section {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 120px 20px;
+  }
+  .psv-label { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 420px; flex: none; }
+  .psv-heading { width: 100%; color: var(--brown); }
+  .psv-rows { display: flex; flex-direction: column; flex: 1 0 0; min-width: 0; }
+  .psv-divider { width: 100%; height: 4px; flex: none; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); box-sizing: border-box; }
+  .psv-row { display: flex; align-items: flex-start; width: 100%; padding: var(--psv-pad) 0; }
+  .psv-row { gap: 32px; align-items: baseline; }
+  .psv-price { flex: none; margin: 0; font-family: var(--display); font-size: 32px; line-height: 1.2; color: var(--orange-ink); font-variant-numeric: lining-nums; white-space: nowrap; }
+  @media (max-width: 809.98px) { .psv-row { flex-wrap: wrap; gap: 12px; } .psv-price { order: 2; width: 100%; font-size: 24px; } }
+  .psv-text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex: 1 0 0; min-width: 0; }
+  .psv-title {
+    width: 100%;
+    color: var(--brown);
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2em;
+  }
+  .psv-desc { width: 100%; max-width: 560px; color: var(--soft); }
+  @media (max-width: 1439.98px) {
+    .psv-section { flex-direction: column; gap: 48px; padding: 96px 20px; }
+    .psv-label { width: 100%; }
+    .psv-rows { flex: none; width: 100%; }
+    .psv-title { font-size: 28px; }
+  }
+  @media (max-width: 809.98px) {
+    .psv-section { gap: 40px; padding: 72px 20px; }
+    .psv-row { padding: 28px 0; }
+    .psv-number { width: 36px; }
+    .psv-title { font-size: 24px; }
+  }
+</style>

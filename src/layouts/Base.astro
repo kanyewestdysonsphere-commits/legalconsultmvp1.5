@@ -1,0 +1,110 @@
+---
+/**
+ * Every page renders inside this shell: Navbar (in flow), the page,
+ * CtaAndFooter (its Contact CTA is prop `cta`) and the ScrollMenu.
+ * Head: title, description, canonical, Open Graph, Twitter, favicon and the
+ * JSON-LD from site.json ("seo", "jsonLd").
+ */
+import '../styles/global.css';
+import site from '../content/site.json';
+import Navbar from '../components/chrome/Navbar.astro';
+import CtaAndFooter from '../components/chrome/CtaAndFooter.astro';
+import ScrollMenu from '../components/chrome/ScrollMenu.astro';
+import GoogleAnalytics from '../components/chrome/GoogleAnalytics.astro';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
+
+interface Props {
+  /** Key into site.json "seo" (e.g. "/blog/[slug]"); defaults to the current path. */
+  route?: string;
+  noindex?: boolean;
+  /** Detail pages may pass their own; otherwise the "seo" entry is used. */
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Show the Contact section above the footer. */
+  cta?: boolean;
+  /** Page frame fill when it is not the --bg token. */
+  fill?: string;
+}
+type Seo = { title: string; description: string; image: string; noindex?: boolean };
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
+const route = Astro.props.route ?? path;
+const seoMap = site.seo as Record<string, Seo>;
+const seo = seoMap[route] ?? seoMap['/'];
+const { cta = true, fill } = Astro.props;
+const title = Astro.props.title ?? seo.title;
+const description = Astro.props.description ?? seo.description;
+const image = Astro.props.image ?? seo.image;
+const noindex = Astro.props.noindex ?? seo.noindex ?? false;
+const ld = site.jsonLd as Record<string, string>;
+const jsonLd = [ld.site, ld[route]].filter(Boolean).map((s) => s.replace(/</g, '\\u003c'));
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const analytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true';
+const chrome = site.chrome;
+---
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#FDFDFD" />
+    <link rel="preload" href="/fonts/libre-caslon-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_MD" />
+    <meta property="og:site_name" content="LegalConsult.md" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+    {jsonLd.map((s) => <script type="application/ld+json" set:html={s} />)}
+  </head>
+  <body>
+    <div class="base-root">
+      <Navbar logo={chrome.navbar.logo} logoHref={chrome.navbar.logoHref} label={chrome.navbar.label} links={chrome.navbar.links} current={path} />
+      <main class="base-main" style={fill ? `background-color: ${fill}` : undefined}>
+        <slot />
+      </main>
+      <CtaAndFooter cta={cta} ctaCopy={chrome.cta} footer={chrome.footer} />
+      <ScrollMenu logo={chrome.scrollMenu.logo} logoLink={chrome.scrollMenu.logoLink} links={chrome.scrollMenu.links} showAfter={chrome.scrollMenu.showAfter} />
+    </div>
+    <script>
+      import '../scripts/entry';
+    </script>
+    {analytics && <Analytics />}
+    {analytics && <SpeedInsights />}
+    <GoogleAnalytics />
+  </body>
+</html>
+<style>
+  /* Desktop frame: a centred column, gap 0, clipped. */
+  .base-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    overflow: clip;
+    background-color: var(--bg);
+  }
+  .base-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+</style>

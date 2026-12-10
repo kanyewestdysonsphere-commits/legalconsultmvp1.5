@@ -1,0 +1,235 @@
+---
+/**
+ * Scroll menu: a
+ * floating pill (logo + burger) fixed top-right that appears once the page is
+ * scrolled past max(showAfter, 20% of the viewport), and a popover menu under
+ * it. Markup = the component's DOM at rest (hidden); scripts/fx/scroll-menu.js
+ * drives the states and the measured edge offset. Timings:
+ * EASE [0.215, 0.61, 0.355, 1]; pill in 0.55s (delay 0.3s), out 0.4s; popover
+ * in 0.5s, out 0.3s; links stagger index * 0.045 + 0.06s over 0.5s; burger 0.45s;
+ * chevron 0.35s; sub-panel 0.4s; underline 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+ * sub-link colour 0.25s ease; pill hover scale 1.07 on spring(320, 18).
+ */
+interface SubItem { label: string; link: string }
+interface LinkItem { label: string; link: string; subLinks?: SubItem[] }
+interface Props {
+  logo: string;
+  logoLink: string;
+  links: LinkItem[];
+  showAfter: number;
+}
+const { logo, logoLink, links, showAfter } = Astro.props;
+---
+<div class="sm" data-fx="scroll-menu" data-show-after={String(showAfter)}>
+  <div class="sm-inner">
+    <div class="sm-pill">
+      <div class="sm-pill-bg" aria-hidden="true" />
+      <a class="sm-logo" href={logoLink}><img class="lc-mark" src="/brand/lc-icon.svg" alt="" width="160" height="202" /><span>{logo}</span></a>
+      <button class="sm-burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="lc-scroll-menu">
+        <i class="sm-bar sm-bar-1" />
+        <i class="sm-bar sm-bar-2" />
+      </button>
+    </div>
+    <nav class="sm-pop" id="lc-scroll-menu" aria-label="Meniu">
+      {links.map((item, i) => (
+        item.subLinks && item.subLinks.length ? (
+          <div class="sm-item sm-group" style={`--sm-i:${i}`}>
+            <button class="sm-sub-toggle" type="button" aria-expanded="false" aria-controls={`lc-scroll-menu-sub-${i}`} tabindex="-1">
+              <span class="sm-u">{item.label}</span>
+              <svg class="sm-chev" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><path d="M1 2.5 4 5.5 7 2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="sm-sub" id={`lc-scroll-menu-sub-${i}`}>
+              <div class="sm-sub-inner">
+                {item.subLinks.map((sub) => (
+                  <a class="sm-u sm-sublink" href={sub.link} tabindex="-1">{sub.label}</a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a class="sm-item sm-u sm-link" href={item.link} tabindex="-1" style={`--sm-i:${i}`}>{item.label}</a>
+        )
+      ))}
+    </nav>
+  </div>
+</div>
+<style>
+  .lc-mark { display: inline-block; width: auto; height: 1.4em; margin-right: 0.45em; vertical-align: -0.34em; }
+  .sm {
+    --sm-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --sm-edge: 20px;
+    --sm-top: 24px;
+    --sm-h: 52px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .sm.is-phone { --sm-top: 12px; --sm-h: 46px; }
+  .sm-inner { pointer-events: auto; }
+  .sm-pill {
+    position: fixed;
+    top: var(--sm-top);
+    right: var(--sm-edge);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: var(--sm-h);
+    padding: 0 22px 0 26px;
+    isolation: isolate;
+    transform-origin: top right;
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s var(--sm-ease), transform 0.4s var(--sm-ease), visibility 0s linear 0.4s;
+  }
+  .sm.is-phone .sm-pill { gap: 16px; padding: 0 18px 0 20px; }
+  .sm.is-past .sm-pill {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.55s var(--sm-ease) 0.3s, transform 0.55s var(--sm-ease) 0.3s, visibility 0s linear 0.3s;
+  }
+  .sm-pill-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 99px;
+    background: rgba(242, 242, 242, 0.9);
+    box-shadow: 0 10px 30px rgba(43, 32, 32, 0.16), 0 0 0 1px rgba(73, 55, 55, 0.07);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    /* spring(stiffness 320, damping 18), sampled; settles in 0.715s */
+    transition: transform 0.715s linear(0, 0.078, 0.263, 0.491, 0.713, 0.9, 1.036, 1.119, 1.156, 1.158, 1.135, 1.101, 1.064, 1.031, 1.005, 0.987, 0.977, 0.974, 0.976, 0.981, 0.987, 0.992, 0.997, 1.001, 1.003, 1.004, 1.004, 1.004, 1.003, 1.002, 1);
+  }
+  .sm.is-hover .sm-pill-bg { transform: scale(1.07); }
+  .sm-logo {
+    font: 400 22px/1 var(--display);
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    color: var(--brown);
+  }
+  .sm.is-phone .sm-logo { font-size: 18px; }
+  .sm-burger {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--brown);
+  }
+  .sm-bar {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.45s var(--sm-ease);
+  }
+  .sm-bar-1 { top: 10px; }
+  .sm-bar-2 { top: 18px; }
+  .sm.is-open .sm-bar-1 { transform: translateY(4px) rotate(45deg); }
+  .sm.is-open .sm-bar-2 { transform: translateY(-4px) rotate(-45deg); }
+
+  .sm-pop {
+    position: fixed;
+    top: calc(var(--sm-top) + var(--sm-h) + 10px);
+    right: var(--sm-edge);
+    z-index: 190;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 176px;
+    padding: 22px 28px 22px 32px;
+    border-radius: 26px;
+    transform-origin: top right;
+    background: rgba(242, 242, 242, 0.96);
+    box-shadow: 0 24px 60px rgba(43, 32, 32, 0.22), 0 0 0 1px rgba(73, 55, 55, 0.07);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s var(--sm-ease), transform 0.3s var(--sm-ease), visibility 0s linear 0.3s;
+  }
+  .sm.is-open.is-past .sm-pop {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: opacity 0.5s var(--sm-ease), transform 0.5s var(--sm-ease), visibility 0s;
+  }
+  .sm.is-open .sm-pop { pointer-events: auto; }
+
+  .sm-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s var(--sm-ease), transform 0.5s var(--sm-ease);
+  }
+  .sm.is-open .sm-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--sm-i) * 0.045s + 0.06s);
+  }
+  .sm-u {
+    font: 500 12px/16px 'Geist', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-align: right;
+    color: var(--brown);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sm-link.sm-u { transition: opacity 0.5s var(--sm-ease), transform 0.5s var(--sm-ease), background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .sm.is-open .sm-link.sm-u { transition-delay: calc(var(--sm-i) * 0.045s + 0.06s), calc(var(--sm-i) * 0.045s + 0.06s), 0s; }
+  .sm-link:hover, .sm-link:focus-visible,
+  .sm-sub-toggle:hover .sm-u, .sm-sub-toggle:focus-visible .sm-u, .sm-group.is-expanded .sm-sub-toggle .sm-u,
+  .sm-sublink:hover, .sm-sublink:focus-visible { background-size: 100% 1px; }
+  .sm-group { display: flex; flex-direction: column; align-items: flex-end; }
+  .sm-sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: 500 12px/16px 'Geist', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.06em;
+
+    color: var(--brown);
+    text-align: right;
+  }
+  .sm-chev { flex: none; transition: transform 0.35s var(--sm-ease); }
+  .sm-group.is-expanded .sm-chev { transform: rotate(180deg); }
+  .sm-sub {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: height 0.4s var(--sm-ease), opacity 0.4s var(--sm-ease);
+  }
+  .sm-group.is-expanded .sm-sub { opacity: 1; visibility: visible; }
+  .sm-sub-inner { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 6px; }
+  .sm-sublink.sm-u { color: var(--soft); transition: color 0.25s ease, background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .sm-sublink:hover, .sm-sublink:focus-visible { color: var(--brown); }
+  .sm.is-instant, .sm.is-instant * { transition: none !important; }
+</style>

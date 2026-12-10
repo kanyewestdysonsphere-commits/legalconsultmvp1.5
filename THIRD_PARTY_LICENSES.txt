@@ -1,0 +1,44 @@
+LegalConsult.md site: third-party licences
+==========================================
+
+Code covered by LICENSE (MIT) is not listed here. The code uses no third-party animation or
+UI library.
+
+
+Libre Caslon Display (typeface)
+-------------------------------
+Copyright 2012 The Libre Caslon Display Authors (https://github.com/impallari/Libre-Caslon-Display)
+License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Libre Caslon Text (typeface)
+----------------------------
+Copyright 2012 The Libre Caslon Text Project Authors (https://github.com/impallari/Libre-Caslon-Text)
+License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Cutive Mono (typeface)
+----------------------
+Copyright 2012 The Cutive Mono Project Authors (https://github.com/googlefonts/cutivemono)
+License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Geist (typeface)
+----------------
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Mrs Saint Delafield (typeface)
+------------------------------
+Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), with Reserved Font Name "Mrs Saint Delafield"
+License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Herr Von Muellerhoff (typeface)
+-------------------------------
+Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), with Reserved Font Name "Herr Von Muellerhoff"
+License: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+  The .woff2 files in public/fonts/ are the Google Fonts / Fontsource builds of
+  these typefaces. They are redistributed with this site, not sold on their own,
+  as the OFL allows. The fonts and any derivatives stay under the OFL.
+
+Streamline Lagos illustrations (public/assets/vector/nota-1.svg, nota-2.svg, nota-3.svg)
+  Source: Streamline, https://www.streamlinehq.com (Lagos illustration set), recoloured and traced.
+  Licence: per your Streamline plan. The free tier is CC BY 4.0 and requires a visible credit.

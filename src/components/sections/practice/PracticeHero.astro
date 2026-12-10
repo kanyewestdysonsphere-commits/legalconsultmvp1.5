@@ -1,0 +1,49 @@
+---
+/**
+ * Products hero: Pill, H1 (two colours on two lines), lead row.
+ * Appear: Pill y20 0.7s; Headline y32 0.9s +0.08s; Lead row y32 0.9s +0.16s.
+ */
+import Pill from '../../ui/Pill.astro';
+interface Props {
+  pill: string;
+  titleStart: string;
+  titleEnd: string;
+  lead: string;
+}
+const { pill, titleStart, titleEnd, lead } = Astro.props;
+---
+<section class="ph-hero">
+  <Pill label={pill} border="skin" data-fx="appear" style="--ap-y:20px;--ap-dur:0.7s;--ap-delay:0s" />
+  <div class="ph-headline" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s;--ap-delay:0.08s">
+    <h1 class="ph-title t-heading-h1"><span class="ph-title-start">{titleStart}</span><br /><span class="ph-title-end">{titleEnd}</span></h1>
+  </div>
+  <div class="ph-lead-row" data-fx="appear" style="--ap-y:32px;--ap-dur:0.9s;--ap-delay:0.16s">
+    <p class="ph-lead t-body-l">{lead}</p>
+  </div>
+</section>
+<style>
+  .ph-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    max-width: 1320px;
+    padding: 40px 20px;
+  }
+  .ph-headline { display: flex; flex-direction: column; width: 100%; }
+  .ph-title { width: 100%; color: var(--brown); }
+  .ph-title-start { color: var(--brown); }
+  .ph-title-end { color: var(--orange-ink); }
+  .ph-lead-row { display: flex; justify-content: flex-end; align-items: flex-start; width: 100%; }
+  .ph-lead { width: 520px; max-width: 100%; color: var(--brown); }
+  @media (max-width: 1439.98px) {
+    .ph-hero { gap: 40px; padding: 48px 20px; }
+  }
+  @media (max-width: 809.98px) {
+    .ph-hero { gap: 32px; padding: 32px 20px 40px; }
+    .ph-lead-row { justify-content: flex-start; }
+    .ph-lead { width: 100%; }
+  }
+</style>

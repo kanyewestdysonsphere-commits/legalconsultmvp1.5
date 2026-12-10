@@ -1,0 +1,26 @@
+---
+order: 2
+title: "Preț fix: ce înseamnă și când îl aflați"
+slug: "pret-fix"
+category: "Prețuri"
+read_time: "3 min"
+excerpt: "Trei servicii, trei prețuri publice. Vi le confirmăm în scris înainte de orice lucru."
+cover: "/assets/vector/nota-2.svg"
+cover_alt: "Două persoane îmbină piesele unui puzzle"
+author: "LegalConsult.md"
+date: "Decembrie 2026"
+featured: false
+lead: "Prețurile noastre sunt publice și fixe. Iată ce acoperă fiecare și cum le confirmăm."
+author_profile: "legalconsult"
+section_1_title: "De ce prețuri publice"
+section_1_text: "Ar trebui să știți cât costă o lucrare înainte să înceapă. De aceea prețurile sunt pe site, pentru oricine, și nu se negociază de la caz la caz."
+section_2_title: "Consultație scrisă: 3 000 MDL"
+section_2_text: "Analizăm situația dvs. și vă spunem în scris ce să faceți și în ce ordine. Pentru companii și persoane fizice."
+section_3_title: "Analiza ideii de afaceri: 7 500 MDL"
+section_3_text: "Pentru ideea dvs.: forma juridică, taxele, actele și primii pași. Potrivită înainte de a investi timp și bani într-o firmă nouă."
+section_4_title: "Înregistrarea firmei: 22 000 MDL"
+section_4_text: "Pregătim actele și ne ocupăm de înregistrare pentru dvs."
+section_5_title: "Confirmarea în scris"
+section_5_text: "Înainte să începem, vă confirmăm în scris ce facem, în cât timp și la ce preț. Până atunci nu datorați nimic. Primul răspuns rămâne gratuit în orice caz."
+pull_quote: "Prețul îl aflați înainte, nu pe factură."
+---

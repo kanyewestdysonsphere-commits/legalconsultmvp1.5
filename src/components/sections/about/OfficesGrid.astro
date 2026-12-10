@@ -1,0 +1,66 @@
+---
+/**
+ * "Offices" section shared by About and Contact: Pill + H3, then three folder cards
+ * (178px tab shape + card body: city, street, hairline, phone, hours; tab label on the tab).
+ * 3 columns, gap 16 (1 column on Phone). bottom: section bottom padding on Desktop
+ * (About 140, Contact 120); Tablet 100, Phone 72 on both.
+ */
+import Pill from '../../ui/Pill.astro';
+interface Props {
+  pill: string;
+  heading: string;
+  items: { tab: string; city: string; street: string; phone: string; hours: string }[];
+  bottom?: number;
+}
+const { pill, heading, items, bottom = 140 } = Astro.props;
+---
+<section class="ofg" style={`--ofg-pb:${bottom}px`}>
+  <div class="ofg-head">
+    <Pill label={pill} border="muted" />
+    <h3 class="ofg-heading t-heading-h3">{heading}</h3>
+  </div>
+  <div class="ofg-row">
+    {items.map((o) => (
+      <div class="ofg-card">
+        <svg class="ofg-tab" viewBox="0 0 178 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C0 5.333 5.333 0 16 0H150C162 0 164 34 178 34H0Z" fill="var(--card)" /></svg>
+        <div class="ofg-body">
+          <div class="ofg-address">
+            <h3 class="ofg-city t-heading-h3">{o.city}</h3>
+            <p class="ofg-street t-body-m">{o.street}</p>
+          </div>
+          <div class="ofg-line" />
+          <div class="ofg-contact">
+            <p class="ofg-phone t-body-m">{o.phone}</p>
+            <p class="ofg-hours t-body-s">{o.hours}</p>
+          </div>
+        </div>
+        <p class="ofg-tab-label t-label">{o.tab}</p>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .ofg { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; width: 100%; max-width: 1320px; padding: 0 20px var(--ofg-pb, 140px); }
+  .ofg-head { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; padding: 0 8px; }
+  .ofg-heading { color: var(--brown); }
+  .ofg-row { display: grid; grid-template-columns: repeat(3, minmax(50px, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 16px; width: 100%; }
+  .ofg-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .ofg-tab { display: block; width: 178px; height: 34px; flex: none; }
+  .ofg-body { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 42px 32px 22px; border-radius: 0 16px 16px 16px; background: var(--card); }
+  .ofg-address { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; padding: 0 0 65px; }
+  .ofg-city { width: 100%; color: var(--brown); }
+  .ofg-street { width: 100%; color: var(--soft); }
+  .ofg-line { width: 100%; height: 1px; flex: none; background: var(--line); }
+  .ofg-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; padding: 21px 0 0; }
+  .ofg-phone { color: var(--brown); }
+  .ofg-hours { color: var(--soft); }
+  .ofg-tab-label { position: absolute; top: 9px; left: 18px; white-space: pre; color: var(--soft); }
+  @media (max-width: 1439.98px) {
+    .ofg { gap: 40px; padding-bottom: 100px; }
+  }
+  @media (max-width: 809.98px) {
+    .ofg { gap: 32px; padding-bottom: 72px; }
+    .ofg-head { gap: 16px; padding: 0; }
+    .ofg-row { grid-template-columns: minmax(50px, 1fr); }
+  }
+</style>

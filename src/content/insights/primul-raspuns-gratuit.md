@@ -1,0 +1,26 @@
+---
+order: 1
+title: "Cum funcționează primul răspuns gratuit"
+slug: "primul-raspuns-gratuit"
+category: "Servicii"
+read_time: "3 min"
+excerpt: "Scrieți întrebarea cu cuvintele dvs. Aflați gratuit pasul următor și, dacă e nevoie de lucru, prețul fix."
+cover: "/assets/vector/nota-1.svg"
+cover_alt: "O mână scoate din dosar foaia cu răspunsul"
+author: "LegalConsult.md"
+date: "Decembrie 2026"
+featured: true
+lead: "Primul pas costă zero lei și nu vă obligă la nimic. Iată ce primiți, ce nu primiți și ce urmează."
+author_profile: "legalconsult"
+section_1_title: "Scrieți cu cuvintele dvs."
+section_1_text: "Descrieți ideea sau întrebarea așa cum v-ați explica unui prieten. Nu aveți nevoie de termeni juridici: deschid un SRL, angajez primul om, ce taxe plătesc. Atât e suficient pentru început."
+section_2_title: "Ce primiți gratuit"
+section_2_text: "Un consultant vă sună sau vă scrie cu trei lucruri: un răspuns clar la întrebarea dvs., pasul următor și, dacă e nevoie de lucru, cât ar costa. Aflați și ce acte trebuie pregătite."
+section_3_title: "Ce nu este răspunsul gratuit"
+section_3_text: "Răspunsul gratuit este o primă orientare, cu caracter informativ. Nu este o consultație juridică. Consultația și celelalte lucrări plătite încep doar după confirmarea scrisă."
+section_4_title: "Când plătiți"
+section_4_text: "Doar dacă ne cereți să lucrăm pentru dvs. Prețul este fix și vi-l confirmăm în scris înainte să începem, împreună cu ce facem și în cât timp."
+section_5_title: "Cu ce întrebări vă puteți adresa"
+section_5_text: "Cu orice întrebare despre afacerea dvs. în Moldova: deschiderea firmei, taxe, angajați, acte. Dacă nu știți cum să formulați întrebarea, scrieți ce vreți să faceți și pornim de acolo."
+pull_quote: "Nu plătiți nimic și nu vă obligați la nimic până nu confirmăm totul în scris."
+---

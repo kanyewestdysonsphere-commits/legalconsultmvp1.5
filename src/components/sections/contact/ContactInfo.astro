@@ -1,0 +1,50 @@
+---
+/**
+ * Contact "Info" column: Details (label + H4 value rows between hairlines) and
+ * "What happens next" (H4 + numbered steps in 40px rings).
+ */
+interface Props {
+  details: { label: string; value: string }[];
+  next: { title: string; steps: string[] };
+}
+const { details, next } = Astro.props;
+---
+<div class="cin">
+  <div class="cin-details">
+    {details.map((d, i) => (
+      <Fragment>
+        {i > 0 && <div class="cin-line" />}
+        <div class="cin-detail">
+          <p class="cin-label t-label">{d.label}</p>
+          <h4 class="cin-value t-heading-h4">{d.value}</h4>
+        </div>
+      </Fragment>
+    ))}
+  </div>
+  <div class="cin-next">
+    <h4 class="cin-next-title t-heading-h4">{next.title}</h4>
+    {next.steps.map((s, i) => (
+      <div class="cin-step">
+        <div class="cin-ring"><p class="cin-digit t-label">{i + 1}</p></div>
+        <p class="cin-step-text t-body-m">{s}</p>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .cin { display: flex; flex-direction: column; align-items: flex-start; gap: 64px; width: 440px; flex: none; }
+  .cin-details { display: flex; flex-direction: column; width: 100%; }
+  .cin-line { width: 100%; height: 1px; flex: none; background: var(--line); }
+  .cin-detail { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 24px 0; }
+  .cin-label { color: var(--soft); }
+  .cin-value { width: 100%; color: var(--brown); }
+  .cin-next { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; }
+  .cin-next-title { width: 100%; color: var(--brown); }
+  .cin-step { display: flex; align-items: center; gap: 18px; width: 100%; }
+  .cin-ring { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: 99px; }
+  .cin-ring::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--on-brown-muted); pointer-events: none; }
+  .cin-digit { color: var(--brown); }
+  .cin-step-text { flex: 1 0 0; min-width: 0; color: var(--brown); }
+  @media (max-width: 1439.98px) { .cin { width: 100%; } }
+  @media (max-width: 809.98px) { .cin { gap: 48px; } }
+</style>

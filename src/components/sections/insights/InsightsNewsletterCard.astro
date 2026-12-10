@@ -1,0 +1,53 @@
+---
+/** Insights grid "Newsletter card" (mxxqFug0v): dark card with an email line and the Light Subscribe button. */
+import Button from '../../ui/Button.astro';
+interface Props {
+  title: string;
+  description: string;
+  emailLabel?: string;
+  button: string;
+  /** When set, the button is a link and the email line is hidden. */
+  href?: string;
+}
+const { title, description, emailLabel, button, href } = Astro.props;
+---
+<div class="inl">
+  <div class="inl-copy">
+    <h3 class="inl-title t-heading-h3">{title}</h3>
+    <p class="inl-desc t-body-l">{description}</p>
+  </div>
+  <div class="inl-foot">
+    {!href && emailLabel && (
+      <div class="inl-field">
+        <p class="inl-label t-body-m">{emailLabel}</p>
+        <div class="inl-line"></div>
+      </div>
+    )}
+    <Button label={button} variant="light" href={href} />
+  </div>
+</div>
+
+<style>
+  .inl {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    height: 524px;
+    padding: 40px 32px 32px;
+    background: var(--brown);
+    border-radius: 16px;
+    overflow: clip;
+  }
+  .inl-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; width: 100%; }
+  .inl-title { color: var(--on-brown); width: 100%; }
+  .inl-desc { color: var(--on-brown-muted); width: 100%; }
+  .inl-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; width: 100%; }
+  .inl-field { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; padding-bottom: 10px; }
+  .inl-label { color: var(--on-brown-muted); white-space: nowrap; }
+  .inl-line { width: 100%; height: 1px; background: #5c4747; }
+  @media (max-width: 809.98px) {
+    .inl { height: auto; justify-content: flex-start; gap: 56px; }
+  }
+</style>

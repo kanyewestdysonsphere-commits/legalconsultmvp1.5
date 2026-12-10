@@ -1,0 +1,53 @@
+---
+/**
+ * CTA and footer at the bottom of every page: the dark
+ * textured block (image fill, rgba(44, 46, 34, 0.5) olive overlay) holding the
+ * optional Contact CTA section (Base prop `cta`)
+ * and the footer.
+ */
+import ContactCta from './ContactCta.astro';
+import SiteFooter from './SiteFooter.astro';
+
+interface Props {
+  cta: boolean;
+  ctaCopy: any;
+  footer: any;
+}
+const { cta, ctaCopy, footer } = Astro.props;
+const texture = '/assets/art/cta.webp';
+---
+<div class="cf">
+  <img class="cf-texture" src={texture} alt={ctaCopy.textureAlt} width="1600" height="900" loading="lazy" decoding="async" />
+  <div class="cf-overlay" />
+  {cta && (
+    <ContactCta pill={ctaCopy.pill} heading={ctaCopy.heading} emailIntro={ctaCopy.emailIntro} emailLabel={ctaCopy.emailLabel} emailHref={ctaCopy.emailHref} tabLabel={ctaCopy.tabLabel} form={ctaCopy.form} />
+  )}
+  <SiteFooter {...footer} texture={texture} textureAlt={ctaCopy.textureAlt} />
+</div>
+<style>
+  .cf {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: var(--olive-deep);
+  }
+  .cf-texture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+  .cf-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 46, 34, 0.5);
+  }
+</style>
