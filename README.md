@@ -91,4 +91,4 @@ File management and cleanup (`make help` lists them):
 
 ## Licence
 
-Code: MIT, see `LICENSE`. Fonts (Geist, Libre Caslon): SIL Open Font License 1.1, see `THIRD_PARTY_LICENSES.txt`.
+Code: all rights reserved, no open-source licence. Fonts (Geist, Libre Caslon): SIL Open Font License 1.1, see `THIRD_PARTY_LICENSES.txt`.

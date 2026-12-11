@@ -1,7 +1,7 @@
 LegalConsult.md site: third-party licences
 ==========================================
 
-Code covered by LICENSE (MIT) is not listed here. The code uses no third-party animation or
+The site's own code is not listed here. The code uses no third-party animation or
 UI library.
 
 
